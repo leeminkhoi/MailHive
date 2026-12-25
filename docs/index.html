@@ -3,171 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MailHive: every domain you own, one inbox</title>
+<title>MailHive: one inbox for every domain you own</title>
 <meta name="description" content="An open-source mail app for all your domains. Receive, sort and answer their mail in one place, with your team, in your own Cloudflare account.">
-<meta property="og:title" content="MailHive: every domain you own, one inbox">
+<meta property="og:title" content="MailHive: one inbox for every domain you own">
 <meta property="og:description" content="An open-source mail app for all your domains, in your own Cloudflare account.">
 <meta property="og:image" content="https://leeminkhoi.github.io/MailHive/mail.png">
 <meta property="og:url" content="https://leeminkhoi.github.io/MailHive/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://leeminkhoi.github.io/MailHive/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/funnel-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") || ""; } catch {}</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
+<!-- Icons: Phosphor, MIT licence -->
+<svg hidden><symbol id="i-ArrowBendUpLeft" viewBox="0 0 256 256"><path d="M232,200a8,8,0,0,1-16,0,88.1,88.1,0,0,0-88-88H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48A8,8,0,0,1,85.66,61.66L51.31,96H128A104.11,104.11,0,0,1,232,200Z"/></symbol>
+<symbol id="i-ArrowLeft" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.32l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol>
+<symbol id="i-Bell" viewBox="0 0 256 256"><path d="M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z"/></symbol>
+<symbol id="i-Check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="i-CloudArrowUp" viewBox="0 0 256 256"><path d="M178.34,165.66,160,147.31V208a8,8,0,0,1-16,0V147.31l-18.34,18.35a8,8,0,0,1-11.32-11.32l32-32a8,8,0,0,1,11.32,0l32,32a8,8,0,0,1-11.32,11.32ZM160,40A88.08,88.08,0,0,0,81.29,88.68,64,64,0,1,0,72,216h40a8,8,0,0,0,0-16H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.12A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,100.8,66,8,8,0,0,0,3.2,15.34,7.9,7.9,0,0,0,3.2-.68A88,88,0,0,0,160,40Z"/></symbol>
+<symbol id="i-CreditCard" viewBox="0 0 256 256"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48Zm0,16V88H32V64Zm0,128H32V104H224v88Zm-16-24a8,8,0,0,1-8,8H168a8,8,0,0,1,0-16h32A8,8,0,0,1,208,168Zm-64,0a8,8,0,0,1-8,8H120a8,8,0,0,1,0-16h16A8,8,0,0,1,144,168Z"/></symbol>
+<symbol id="i-EnvelopeSimple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+<symbol id="i-Funnel" viewBox="0 0 256 256"><path d="M230.6,49.53A15.81,15.81,0,0,0,216,40H40A16,16,0,0,0,28.19,66.76l.08.09L96,139.17V216a16,16,0,0,0,24.87,13.32l32-21.34A16,16,0,0,0,160,194.66V139.17l67.74-72.32.08-.09A15.8,15.8,0,0,0,230.6,49.53ZM40,56h0Zm106.18,74.58A8,8,0,0,0,144,136v58.66L112,216V136a8,8,0,0,0-2.16-5.47L40,56H216Z"/></symbol>
+<symbol id="i-GithubLogo" viewBox="0 0 256 256"><path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68ZM200,112a40,40,0,0,1-40,40H112a40,40,0,0,1-40-40v-8a41.74,41.74,0,0,1,6.9-22.48A8,8,0,0,0,80,73.83a43.81,43.81,0,0,1,.79-33.58,43.88,43.88,0,0,1,32.32,20.06A8,8,0,0,0,119.82,64h32.35a8,8,0,0,0,6.74-3.69,43.87,43.87,0,0,1,32.32-20.06A43.81,43.81,0,0,1,192,73.83a8.09,8.09,0,0,0,1,7.65A41.72,41.72,0,0,1,200,104Z"/></symbol>
+<symbol id="i-Globe" viewBox="0 0 256 256"><path d="M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z"/></symbol>
+<symbol id="i-HardDrives" viewBox="0 0 256 256"><path d="M208,136H48a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,64H48V152H208v48Zm0-160H48A16,16,0,0,0,32,56v48a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40Zm0,64H48V56H208v48ZM192,80a12,12,0,1,1-12-12A12,12,0,0,1,192,80Zm0,96a12,12,0,1,1-12-12A12,12,0,0,1,192,176Z"/></symbol>
+<symbol id="i-Lightning" viewBox="0 0 256 256"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol>
+<symbol id="i-MagnifyingGlass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+<symbol id="i-Megaphone" viewBox="0 0 256 256"><path d="M248,120a48.05,48.05,0,0,0-48-48H160.2c-2.91-.17-53.62-3.74-101.91-44.24A16,16,0,0,0,32,40V200a16,16,0,0,0,26.29,12.25c37.77-31.68,77-40.76,93.71-43.3v31.72A16,16,0,0,0,159.12,214l11,7.33A16,16,0,0,0,194.5,212l11.77-44.36A48.07,48.07,0,0,0,248,120ZM48,199.93V40h0c42.81,35.91,86.63,45,104,47.24v65.48C134.65,155,90.84,164.07,48,199.93Zm131,8,0,.11-11-7.33V168h21.6ZM200,152H168V88h32a32,32,0,1,1,0,64Z"/></symbol>
+<symbol id="i-Moon" viewBox="0 0 256 256"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol>
+<symbol id="i-Package" viewBox="0 0 256 256"><path d="M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z"/></symbol>
+<symbol id="i-PaperPlaneTilt" viewBox="0 0 256 256"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></symbol>
+<symbol id="i-Paperclip" viewBox="0 0 256 256"><path d="M209.66,122.34a8,8,0,0,1,0,11.32l-82.05,82a56,56,0,0,1-79.2-79.21L147.67,35.73a40,40,0,1,1,56.61,56.55L105,193A24,24,0,1,1,71,159L154.3,74.38A8,8,0,1,1,165.7,85.6L82.39,170.31a8,8,0,1,0,11.27,11.36L192.93,81A24,24,0,1,0,159,47L59.76,147.68a40,40,0,1,0,56.53,56.62l82.06-82A8,8,0,0,1,209.66,122.34Z"/></symbol>
+<symbol id="i-ShieldCheck" viewBox="0 0 256 256"><path d="M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z"/></symbol>
+<symbol id="i-Star" viewBox="0 0 256 256"><path d="M239.18,97.26A16.38,16.38,0,0,0,224.92,86l-59-4.76L143.14,26.15a16.36,16.36,0,0,0-30.27,0L90.11,81.23,31.08,86a16.46,16.46,0,0,0-9.37,28.86l45,38.83L53,211.75a16.38,16.38,0,0,0,24.5,17.82L128,198.49l50.53,31.08A16.4,16.4,0,0,0,203,211.75l-13.76-58.07,45-38.83A16.43,16.43,0,0,0,239.18,97.26Zm-15.34,5.47-48.7,42a8,8,0,0,0-2.56,7.91l14.88,62.8a.37.37,0,0,1-.17.48c-.18.14-.23.11-.38,0l-54.72-33.65a8,8,0,0,0-8.38,0L69.09,215.94c-.15.09-.19.12-.38,0a.37.37,0,0,1-.17-.48l14.88-62.8a8,8,0,0,0-2.56-7.91l-48.7-42c-.12-.1-.23-.19-.13-.5s.18-.27.33-.29l63.92-5.16A8,8,0,0,0,103,91.86l24.62-59.61c.08-.17.11-.25.35-.25s.27.08.35.25L153,91.86a8,8,0,0,0,6.75,4.92l63.92,5.16c.15,0,.24,0,.33.29S224,102.63,223.84,102.73Z"/></symbol>
+<symbol id="i-Sun" viewBox="0 0 256 256"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="i-Tag" viewBox="0 0 256 256"><path d="M243.31,136,144,36.69A15.86,15.86,0,0,0,132.69,32H40a8,8,0,0,0-8,8v92.69A15.86,15.86,0,0,0,36.69,144L136,243.31a16,16,0,0,0,22.63,0l84.68-84.68a16,16,0,0,0,0-22.63Zm-96,96L48,132.69V48h84.69L232,147.31ZM96,84A12,12,0,1,1,84,72,12,12,0,0,1,96,84Z"/></symbol>
+<symbol id="i-Translate" viewBox="0 0 256 256"><path d="M247.15,212.42l-56-112a8,8,0,0,0-14.31,0l-21.71,43.43A88,88,0,0,1,108,126.93,103.65,103.65,0,0,0,135.69,64H160a8,8,0,0,0,0-16H104V32a8,8,0,0,0-16,0V48H32a8,8,0,0,0,0,16h87.63A87.76,87.76,0,0,1,96,116.35a87.74,87.74,0,0,1-19-31,8,8,0,1,0-15.08,5.34A103.63,103.63,0,0,0,84,127a87.55,87.55,0,0,1-52,17,8,8,0,0,0,0,16,103.46,103.46,0,0,0,64-22.08,104.18,104.18,0,0,0,51.44,21.31l-26.6,53.19a8,8,0,0,0,14.31,7.16L148.94,192h70.11l13.79,27.58A8,8,0,0,0,240,224a8,8,0,0,0,7.15-11.58ZM156.94,176,184,121.89,211.05,176Z"/></symbol>
+<symbol id="i-Tray" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,16V152h-28.7A15.86,15.86,0,0,0,168,156.69L148.69,176H107.31L88,156.69A15.86,15.86,0,0,0,76.69,152H48V48Zm0,160H48V168H76.69L96,187.31A15.86,15.86,0,0,0,107.31,192h41.38A15.86,15.86,0,0,0,160,187.31L179.31,168H208v40Z"/></symbol>
+<symbol id="i-User" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol>
+<symbol id="i-X" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol></svg>
 <a class="skip" href="#main">Skip to the content</a>
 
-<div class="honey">
-	<header class="wrap top">
-		<a class="name" href="#main"><img src="icon.svg" alt="" width="34" height="34">MailHive</a>
-		<nav aria-label="Main">
-			<a class="wide" href="#features">Features</a>
-			<a class="wide" href="#setup">Set up</a>
-			<a class="wide" href="#questions">Questions</a>
-			<a href="https://github.com/leeminkhoi/MailHive">GitHub</a>
-		</nav>
-	</header>
-
-	<main id="main" class="wrap hero">
-		<div>
-			<h1>Every domain you own. One inbox.</h1>
-			<p class="lead">MailHive receives the mail of all your domains, sorts it, and lets you and your team answer from the right address. It is open source and runs in your own Cloudflare account.</p>
-			<p class="buttons">
-				<a class="button" href="https://deploy.workers.cloudflare.com/?url=https://github.com/leeminkhoi/MailHive">Deploy to Cloudflare</a>
-				<a class="button plain" href="https://github.com/leeminkhoi/MailHive">Read the code</a>
-			</p>
-			<form id="try">
-				<label for="domain">Try it with a domain of yours</label>
-				<input id="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="your-shop.com">
-				<p id="answer" aria-live="polite">Any address at it would reach you, without setting up each one.</p>
-			</form>
-		</div>
-		<div class="comb" aria-hidden="true">
-			<div><span>mugs.example</span><span>books.example</span></div>
-			<div><span>tea.example</span><span class="yours" id="cell">yours</span><span>bikes.example</span></div>
-			<div><span>farm.example</span><span>studio.example</span></div>
-		</div>
-	</main>
-</div>
-
-<section class="wrap shot" aria-label="The app">
-	<div class="switch" role="group" aria-label="Theme of the picture">
-		<button type="button" aria-pressed="true" data-picture="mail.png">Light</button>
-		<button type="button" aria-pressed="false" data-picture="dark.png">Dark</button>
-	</div>
-	<img id="picture" src="mail.png" width="1920" height="1200" alt="The inbox with mail for three domains, and an order opened beside it">
-</section>
-
-<section class="wrap">
-	<h2>More domains should not mean more mailboxes</h2>
-	<p class="intro">Each shop, project or client brings its own hello@, support@ and orders@. The usual answers each leave something out.</p>
-	<dl class="ways">
-		<div><dt>A mailbox for every domain</dt><dd>You pay for each one, and look in all of them.</dd></div>
-		<div><dt>Forwarding to a personal mailbox</dt><dd>One place, but your answers leave from the wrong address, and a team has to share one login.</dd></div>
-		<div><dt>Your own mail server</dt><dd>Full control, and a machine to patch, watch and keep off the blocklists.</dd></div>
-		<div class="ours"><dt>MailHive</dt><dd>One inbox, the right sender for each domain, a login for each person, and no server.</dd></div>
-	</dl>
-</section>
-
-<section id="features" class="mist">
+<header class="bar">
 	<div class="wrap">
-		<h2>Made for getting through the mail</h2>
+		<a class="name" href="#main"><img src="icon.svg" alt="" width="32" height="32">MailHive</a>
+		<nav aria-label="Main">
+			<a href="#features">Features</a>
+			<a href="#how">How it works</a>
+			<a href="#setup">Set up</a>
+			<a href="#questions">Questions</a>
+		</nav>
+		<button class="round" id="theme" type="button" aria-label="Switch between light and dark"><svg class="moon"><use href="#i-Moon"/></svg><svg class="sun"><use href="#i-Sun"/></svg></button>
+		<a class="round" href="https://github.com/leeminkhoi/MailHive" aria-label="MailHive on GitHub"><svg><use href="#i-GithubLogo"/></svg></a>
+		<a class="button small" href="https://deploy.workers.cloudflare.com/?url=https://github.com/leeminkhoi/MailHive">Deploy</a>
+	</div>
+</header>
 
-		<div class="feature">
-			<div>
-				<h3>It sorts before you look</h3>
-				<p>New mail goes to customers, orders, payments, updates or promotions by itself, without AI. Move one that went wrong and its sender is remembered.</p>
-				<p>For the rest there are rules. You see which mails a rule fits before you save it, and filters copied from Gmail can be pasted in.</p>
+<main id="main">
+<section class="hero">
+	<div class="wrap">
+		<h1>One inbox for every domain you own</h1>
+		<p class="lead">MailHive receives the mail of all your domains, sorts it, and lets your team answer from the right address. Open source, in your own Cloudflare account.</p>
+		<p class="buttons">
+			<a class="button" href="https://deploy.workers.cloudflare.com/?url=https://github.com/leeminkhoi/MailHive"><svg><use href="#i-CloudArrowUp"/></svg>Deploy to Cloudflare</a>
+			<a class="button quiet" href="https://github.com/leeminkhoi/MailHive"><svg><use href="#i-GithubLogo"/></svg>View on GitHub</a>
+		</p>
+
+		<div class="domains" id="domains" role="group" aria-label="Show the mail of one domain"></div>
+		<svg class="lines" viewBox="0 0 1000 96" aria-hidden="true" id="lines"></svg>
+
+		<div class="app" id="app">
+			<aside>
+				<p class="appname"><img src="icon.svg" alt="" width="24" height="24">MailHive</p>
+				<div id="boxes" role="group" aria-label="Show one kind of mail"></div>
+			</aside>
+			<div class="list">
+				<p class="listhead"><b id="boxname">Inbox</b><span id="shown"></span></p>
+				<div id="mails"></div>
 			</div>
-			<img src="rules.png" loading="lazy" width="1920" height="1200" alt="A new rule with its conditions, and the one mail in the inbox it fits">
+			<article class="reader" id="reader" aria-live="polite" tabindex="-1"></article>
 		</div>
+		<noscript><img src="mail.png" width="1920" height="1200" alt="The inbox with mail for several domains, and an order opened beside it"></noscript>
+		<p class="note" id="note">This is a sample. Pick a domain or open a mail.</p>
+	</div>
+</section>
 
-		<div class="feature turned">
-			<div>
-				<h3>Domains without the DNS homework</h3>
-				<p>Pick a domain, press Set up, and its mail comes here. Turning sending on adds the DNS records that are missing and never changes the ones you have.</p>
-				<p>Changed your mind? A domain can be given back the way it was. It can also keep forwarding a copy to your old mailbox.</p>
-			</div>
-			<img src="domains.png" loading="lazy" width="1920" height="1200" alt="The list of domains: where the mail of each goes, and whether it can send">
-		</div>
-
-		<div class="feature phones">
-			<div>
-				<h3>The same app on your phone</h3>
-				<p>Put it on the home screen of an iPhone or an Android phone and it opens like any other app, with notifications of new mail.</p>
-				<ul>
-					<li>Conversations, drafts, attachments and search</li>
-					<li>Light and dark, in English and Vietnamese</li>
-					<li>Translation that keeps the layout of the mail</li>
-				</ul>
-			</div>
-			<div class="pair">
-				<img src="phone-list.png" loading="lazy" width="780" height="1560" alt="The inbox on a phone">
-				<img src="phone-mail.png" loading="lazy" width="780" height="1560" alt="A mail on a phone">
-			</div>
+<section>
+	<div class="wrap">
+		<h2>Five domains should not mean five mailboxes</h2>
+		<p class="intro">Every shop, project or client comes with its own hello@, support@ and orders@. The usual ways out each leave something missing.</p>
+		<div class="scroll" tabindex="0" role="region" aria-label="Comparison">
+			<table class="versus">
+				<thead><tr><td></td><th scope="col" class="us">MailHive</th><th scope="col">A mailbox per domain</th><th scope="col">Forwarding to one</th><th scope="col">Your own mail server</th></tr></thead>
+				<tbody>
+					<tr><th scope="row">One place to look</th><td class="yes us"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td><td class="no"><svg><use href="#i-X"/></svg><span class="sr">No</span></td><td class="yes"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td><td class="yes"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td></tr>
+					<tr><th scope="row">Answers from the right address</th><td class="yes us"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td><td class="yes"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td><td class="no"><svg><use href="#i-X"/></svg><span class="sr">No</span></td><td class="yes"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td></tr>
+					<tr><th scope="row">A login for each person</th><td class="yes us"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td><td class="yes"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td><td class="no"><svg><use href="#i-X"/></svg><span class="sr">No</span></td><td class="yes"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td></tr>
+					<tr><th scope="row">No fee per mailbox</th><td class="yes us"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td><td class="no"><svg><use href="#i-X"/></svg><span class="sr">No</span></td><td class="yes"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td><td class="yes"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td></tr>
+					<tr><th scope="row">No server to look after</th><td class="yes us"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td><td class="yes"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td><td class="yes"><svg><use href="#i-Check"/></svg><span class="sr">Yes</span></td><td class="no"><svg><use href="#i-X"/></svg><span class="sr">No</span></td></tr>
+				</tbody>
+			</table>
 		</div>
 	</div>
 </section>
 
-<section class="wrap">
-	<h2>Everybody sees what they should</h2>
-	<p class="intro">Give each person their own login. What they may see is checked on the server for every request.</p>
-	<div class="scroll" tabindex="0" role="region" aria-label="What each kind of user can do">
-		<table>
-			<thead><tr><th scope="col">User</th><th scope="col">Sees</th><th scope="col">Can answer</th><th scope="col">Manages users and domains</th></tr></thead>
-			<tbody>
-				<tr><th scope="row">Admin</th><td>Everything</td><td>Yes</td><td>Yes</td></tr>
-				<tr><th scope="row">All domains</th><td>Everything</td><td>If you allow it</td><td>No</td></tr>
-				<tr><th scope="row">Some domains</th><td>Those domains, and labels you share</td><td>If you allow it</td><td>No</td></tr>
-				<tr><th scope="row">Some labels</th><td>Only mail with those labels</td><td>If you allow it</td><td>No</td></tr>
-			</tbody>
-		</table>
+<section id="features" class="tint">
+	<div class="wrap">
+		<h2>Less sorting, more answering</h2>
+		<div class="grid">
+			<div class="cell wide">
+				<div class="words"><h3>Rules you can check first</h3><p>Say what a mail looks like and what should happen to it. You see what it fits before you save. Filters copied from Gmail can be pasted in.</p></div>
+				<div class="art rule" aria-hidden="true">
+					<p><span>Sender has</span><i>@parcel-post.example</i></p>
+					<p><span>Subject has</span><i>has shipped</i><i>out for delivery</i></p>
+					<p><span>Then</span><em class="green"><svg><use href="#i-Tag"/></svg>Shipping</em><em><svg><use href="#i-Check"/></svg>Mark as read</em></p>
+					<ul><li><b>3 mails in the inbox match</b></li><li>Order #10482 has shipped</li><li>Order #10479 has shipped</li><li>Your parcel is out for delivery</li></ul>
+				</div>
+			</div>
+			<div class="cell tall">
+				<div class="words"><h3>At home on your phone</h3><p>Add it to the home screen of an iPhone or Android phone. New mail comes as a notification.</p></div>
+				<div class="phone"><img src="phone-list.png" loading="lazy" width="780" height="1560" alt="The inbox on a phone"></div>
+			</div>
+			<div class="cell">
+				<div class="words"><h3>Domains, without DNS homework</h3><p>One switch to receive, one to send. Missing DNS records are added, yours are never changed.</p></div>
+				<div class="art zones" aria-hidden="true">
+					<p><b>north-books.example</b><s class="on"></s></p>
+					<p><b>bike-yard.example</b><s class="on"></s></p>
+					<p><b>studio-fern.example</b><s></s></p>
+				</div>
+			</div>
+			<div class="cell">
+				<div class="words"><h3>Each person sees their part</h3><p>Everything, some domains, or only mail with a label. You choose who may answer.</p></div>
+				<div class="art people" aria-hidden="true">
+					<p><u>A</u><b>Ann</b><span>Everything</span></p>
+					<p><u class="b">M</u><b>Marco</b><span>2 domains</span></p>
+					<p><u class="c">L</u><b>Lena</b><em class="green"><svg><use href="#i-Tag"/></svg>Shipping</em></p>
+				</div>
+			</div>
+			<div class="cell full">
+				<div class="words"><h3>Translated, not torn apart</h3><p>One press turns a mail into your language. The layout, the links and the pictures stay where they were; the small print is left alone.</p></div>
+				<div class="art letters" aria-hidden="true">
+					<div lang="de"><h4>Ihre Bestellung ist da</h4><p>Hallo Ann, das Paket liegt für Sie bereit. Bitte holen Sie es bis Freitag ab.</p><b>Abholcode zeigen</b></div>
+					<svg><use href="#i-Translate"/></svg>
+					<div><h4>Your order has arrived</h4><p>Hello Ann, the parcel is ready for you. Please collect it by Friday.</p><b>Show pickup code</b></div>
+				</div>
+			</div>
+		</div>
+		<ul class="also">
+			<li><svg><use href="#i-Lightning"/></svg>Sorts by itself, without AI</li>
+			<li><svg><use href="#i-MagnifyingGlass"/></svg>Search through everything</li>
+			<li><svg><use href="#i-Paperclip"/></svg>Drafts and attachments</li>
+			<li><svg><use href="#i-Moon"/></svg>Light and dark</li>
+			<li><svg><use href="#i-Globe"/></svg>English and Vietnamese</li>
+			<li><svg><use href="#i-ShieldCheck"/></svg>Scripts in mails never run</li>
+		</ul>
 	</div>
 </section>
 
-<section class="ink">
+<section id="how">
 	<div class="wrap">
 		<h2>What happens to a mail</h2>
+		<p class="intro">Every step runs in your Cloudflare account. The raw message is stored before anything else is done with it, so a hiccup later on does not lose it.</p>
 		<ol class="path">
-			<li><h3>It arrives</h3><p>Cloudflare Email Routing hands it to your Worker.</p></li>
-			<li><h3>It is kept</h3><p>The raw message is stored in R2 before anything else. If that fails, it is still forwarded where you asked, or the sender's server is told to try again.</p></li>
-			<li><h3>It is sorted</h3><p>A queue reads it, applies your rules and files it in your D1 database.</p></li>
-			<li><h3>It is answered</h3><p>You reply from the address it was sent to, through Cloudflare Email Sending.</p></li>
+			<li><svg><use href="#i-EnvelopeSimple"/></svg><h3>Arrives</h3><p>Email Routing hands it to your Worker.</p></li>
+			<li><svg><use href="#i-HardDrives"/></svg><h3>Is kept</h3><p>The raw message goes into R2, your storage.</p></li>
+			<li><svg><use href="#i-Funnel"/></svg><h3>Is sorted</h3><p>A queue reads it, applies your rules and files it in D1, your database.</p></li>
+			<li><svg><use href="#i-PaperPlaneTilt"/></svg><h3>Is answered</h3><p>Email Sending delivers your reply, from the address it was sent to.</p></li>
 		</ol>
-		<p class="own">All of it happens in your account. Passwords are stored as scrypt hashes, and mails are shown in a frame where scripts cannot run.</p>
 	</div>
 </section>
 
-<section id="setup" class="wrap">
-	<h2>Set it up</h2>
-	<p class="intro">You need a domain on Cloudflare and the Workers Paid plan.</p>
-	<ol class="steps">
-		<li><h3>Make an API token</h3><p>It lets the app list your domains and set up their mail. The guide names the <a href="https://github.com/leeminkhoi/MailHive#1-make-an-api-token">five permissions</a>.</p></li>
-		<li><h3>Press the button</h3><p>Cloudflare copies the code, asks for the token and for your first login, and makes the database, the storage and the queues.</p></li>
-		<li><h3>Bring in your domains</h3><p>Log in, open Settings, then Domains. Nothing about a domain changes until you press Set up.</p></li>
-	</ol>
-	<p class="buttons">
-		<a class="button" href="https://deploy.workers.cloudflare.com/?url=https://github.com/leeminkhoi/MailHive">Deploy to Cloudflare</a>
-		<a class="button plain" href="https://github.com/leeminkhoi/MailHive#set-up">Read the full guide</a>
-	</p>
-</section>
-
-<section id="questions" class="wrap questions">
-	<h2>Questions</h2>
-	<div>
-		<details><summary>What does it cost?</summary><p>MailHive is free, under the MIT licence. You pay Cloudflare for the Workers Paid plan and for what you use beyond it: storage, sending, and translation if you use it.</p></details>
-		<details><summary>How long is mail kept?</summary><p>30 days, unless you change it. Older mail is deleted for good every day, whatever folder it is in, so raise the number before you use MailHive as an archive.</p></details>
-		<details><summary>Can I use Outlook or Apple Mail with it?</summary><p>No. There is no IMAP or POP. You read and answer in the web app, on a computer or a phone.</p></details>
-		<details><summary>What happens to the mailbox my domain has now?</summary><p>Email Routing changes the MX records of a domain, so new mail no longer goes to the old mailbox. Mail that is already there stays there.</p></details>
-		<details><summary>Does an AI read my mail?</summary><p>Only when somebody presses Translate, and then only that mail. Workers AI does it by default; you can enter a key of another provider. Sorting works without AI.</p></details>
-		<details><summary>Can I send newsletters?</summary><p>No, it is for answering people, one mail at a time.</p></details>
+<section id="setup" class="tint">
+	<div class="wrap split">
+		<div>
+			<h2>Set it up</h2>
+			<p class="intro">You need a domain on Cloudflare and the Workers Paid plan.</p>
+			<ol class="steps">
+				<li><h3>Make an API token</h3><p>It lets the app list your domains and set up their mail. The guide names the <a href="https://github.com/leeminkhoi/MailHive#1-make-an-api-token">five permissions</a>.</p></li>
+				<li><h3>Press Deploy</h3><p>Cloudflare copies the code, asks for the token and your first login, and makes the database, the storage and the queues.</p></li>
+				<li><h3>Switch on your domains</h3><p>Log in and open Settings, then Domains. Nothing about a domain changes until you set it up here.</p></li>
+			</ol>
+			<p class="buttons">
+				<a class="button" href="https://deploy.workers.cloudflare.com/?url=https://github.com/leeminkhoi/MailHive"><svg><use href="#i-CloudArrowUp"/></svg>Deploy to Cloudflare</a>
+				<a class="button quiet" href="https://github.com/leeminkhoi/MailHive#set-up">Read the guide</a>
+			</p>
+		</div>
+		<div class="code">
+			<p>Or from your computer <button type="button" id="copy">Copy</button></p>
+			<pre tabindex="0"><code id="commands">git clone https://github.com/leeminkhoi/MailHive.git
+cd MailHive
+npm install
+npx wrangler login
+npm run build
+npm run deploy
+npx wrangler secret put CLOUDFLARE_API_TOKEN
+npx wrangler secret put ADMIN_EMAIL
+npx wrangler secret put ADMIN_PASSWORD</code></pre>
+		</div>
 	</div>
 </section>
+
+<section id="questions">
+	<div class="wrap split faq">
+		<div><h2>Good to know before you start</h2><p class="intro">Something else? <a href="https://github.com/leeminkhoi/MailHive/issues">Ask on GitHub</a>.</p></div>
+		<div>
+			<details open><summary>What does it cost?</summary><p>MailHive is free, under the MIT licence. You pay Cloudflare for the Workers Paid plan and for what you use beyond it: storage, sending, and translation if you use it.</p></details>
+			<details><summary>How long is mail kept?</summary><p>30 days, unless you change it. Older mail is deleted for good every day, whatever folder it is in, so raise the number before you use MailHive as an archive.</p></details>
+			<details><summary>Can I use Outlook or Apple Mail with it?</summary><p>No. There is no IMAP or POP. You read and answer in the web app, on a computer or a phone.</p></details>
+			<details><summary>What happens to the mailbox my domain has now?</summary><p>Email Routing changes the MX records of a domain, so new mail no longer goes to the old mailbox. Mail that is already there stays there. MailHive can forward a copy of new mail to another address.</p></details>
+			<details><summary>Does an AI read my mail?</summary><p>Only when somebody presses Translate, and then only that mail. Workers AI does it by default; you can enter a key of another provider. Sorting works without AI.</p></details>
+			<details><summary>Can I send newsletters?</summary><p>No, it is for answering people, one mail at a time.</p></details>
+		</div>
+	</div>
+</section>
+
+<section class="last">
+	<div class="wrap">
+		<h2>Bring your domains together</h2>
+		<p class="buttons">
+			<a class="button white" href="https://deploy.workers.cloudflare.com/?url=https://github.com/leeminkhoi/MailHive"><svg><use href="#i-CloudArrowUp"/></svg>Deploy to Cloudflare</a>
+			<a class="button clear" href="https://github.com/leeminkhoi/MailHive"><svg><use href="#i-Star"/></svg>Star on GitHub</a>
+		</p>
+	</div>
+</section>
+</main>
 
 <footer>
 	<div class="wrap">
-		<p><strong>MailHive</strong> is open source under the <a href="https://github.com/leeminkhoi/MailHive/blob/main/LICENSE">MIT licence</a>. It is not made or endorsed by Cloudflare.</p>
-		<p><a href="https://github.com/leeminkhoi/MailHive">Code</a> <a href="https://github.com/leeminkhoi/MailHive/issues">Report a problem</a></p>
+		<p>MailHive is open source under the <a href="https://github.com/leeminkhoi/MailHive/blob/main/LICENSE">MIT licence</a>. It is not made or endorsed by Cloudflare.</p>
+		<p><a href="https://github.com/leeminkhoi/MailHive">Code</a><a href="https://github.com/leeminkhoi/MailHive/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/leeminkhoi/MailHive/issues">Report a problem</a></p>
 	</div>
 </footer>
 <script src="site.js"></script>
