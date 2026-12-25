@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailHive: every domain you own, one inbox</title>
+<meta name="description" content="An open-source mail app for all your domains. Receive, sort and answer their mail in one place, with your team, in your own Cloudflare account.">
+<meta property="og:title" content="MailHive: every domain you own, one inbox">
+<meta property="og:description" content="An open-source mail app for all your domains, in your own Cloudflare account.">
+<meta property="og:image" content="https://leeminkhoi.github.io/MailHive/mail.png">
+<meta property="og:url" content="https://leeminkhoi.github.io/MailHive/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://leeminkhoi.github.io/MailHive/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<div class="honey">
+	<header class="wrap top">
+		<a class="name" href="#main"><img src="icon.svg" alt="" width="34" height="34">MailHive</a>
+		<nav aria-label="Main">
+			<a class="wide" href="#features">Features</a>
+			<a class="wide" href="#setup">Set up</a>
+			<a class="wide" href="#questions">Questions</a>
+			<a href="https://github.com/leeminkhoi/MailHive">GitHub</a>
+		</nav>
+	</header>
+
+	<main id="main" class="wrap hero">
+		<div>
+			<h1>Every domain you own. One inbox.</h1>
+			<p class="lead">MailHive receives the mail of all your domains, sorts it, and lets you and your team answer from the right address. It is open source and runs in your own Cloudflare account.</p>
+			<p class="buttons">
+				<a class="button" href="https://deploy.workers.cloudflare.com/?url=https://github.com/leeminkhoi/MailHive">Deploy to Cloudflare</a>
+				<a class="button plain" href="https://github.com/leeminkhoi/MailHive">Read the code</a>
+			</p>
+			<form id="try">
+				<label for="domain">Try it with a domain of yours</label>
+				<input id="domain" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="your-shop.com">
+				<p id="answer" aria-live="polite">Any address at it would reach you, without setting up each one.</p>
+			</form>
+		</div>
+		<div class="comb" aria-hidden="true">
+			<div><span>mugs.example</span><span>books.example</span></div>
+			<div><span>tea.example</span><span class="yours" id="cell">yours</span><span>bikes.example</span></div>
+			<div><span>farm.example</span><span>studio.example</span></div>
+		</div>
+	</main>
+</div>
+
+<section class="wrap shot" aria-label="The app">
+	<div class="switch" role="group" aria-label="Theme of the picture">
+		<button type="button" aria-pressed="true" data-picture="mail.png">Light</button>
+		<button type="button" aria-pressed="false" data-picture="dark.png">Dark</button>
+	</div>
+	<img id="picture" src="mail.png" width="1920" height="1200" alt="The inbox with mail for three domains, and an order opened beside it">
+</section>
+
+<section class="wrap">
+	<h2>More domains should not mean more mailboxes</h2>
+	<p class="intro">Each shop, project or client brings its own hello@, support@ and orders@. The usual answers each leave something out.</p>
+	<dl class="ways">
+		<div><dt>A mailbox for every domain</dt><dd>You pay for each one, and look in all of them.</dd></div>
+		<div><dt>Forwarding to a personal mailbox</dt><dd>One place, but your answers leave from the wrong address, and a team has to share one login.</dd></div>
+		<div><dt>Your own mail server</dt><dd>Full control, and a machine to patch, watch and keep off the blocklists.</dd></div>
+		<div class="ours"><dt>MailHive</dt><dd>One inbox, the right sender for each domain, a login for each person, and no server.</dd></div>
+	</dl>
+</section>
+
+<section id="features" class="mist">
+	<div class="wrap">
+		<h2>Made for getting through the mail</h2>
+
+		<div class="feature">
+			<div>
+				<h3>It sorts before you look</h3>
+				<p>New mail goes to customers, orders, payments, updates or promotions by itself, without AI. Move one that went wrong and its sender is remembered.</p>
+				<p>For the rest there are rules. You see which mails a rule fits before you save it, and filters copied from Gmail can be pasted in.</p>
+			</div>
+			<img src="rules.png" loading="lazy" width="1920" height="1200" alt="A new rule with its conditions, and the one mail in the inbox it fits">
+		</div>
+
+		<div class="feature turned">
+			<div>
+				<h3>Domains without the DNS homework</h3>
+				<p>Pick a domain, press Set up, and its mail comes here. Turning sending on adds the DNS records that are missing and never changes the ones you have.</p>
+				<p>Changed your mind? A domain can be given back the way it was. It can also keep forwarding a copy to your old mailbox.</p>
+			</div>
+			<img src="domains.png" loading="lazy" width="1920" height="1200" alt="The list of domains: where the mail of each goes, and whether it can send">
+		</div>
+
+		<div class="feature phones">
+			<div>
+				<h3>The same app on your phone</h3>
+				<p>Put it on the home screen of an iPhone or an Android phone and it opens like any other app, with notifications of new mail.</p>
+				<ul>
+					<li>Conversations, drafts, attachments and search</li>
+					<li>Light and dark, in English and Vietnamese</li>
+					<li>Translation that keeps the layout of the mail</li>
+				</ul>
+			</div>
+			<div class="pair">
+				<img src="phone-list.png" loading="lazy" width="780" height="1560" alt="The inbox on a phone">
+				<img src="phone-mail.png" loading="lazy" width="780" height="1560" alt="A mail on a phone">
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="wrap">
+	<h2>Everybody sees what they should</h2>
+	<p class="intro">Give each person their own login. What they may see is checked on the server for every request.</p>
+	<div class="scroll" tabindex="0" role="region" aria-label="What each kind of user can do">
+		<table>
+			<thead><tr><th scope="col">User</th><th scope="col">Sees</th><th scope="col">Can answer</th><th scope="col">Manages users and domains</th></tr></thead>
+			<tbody>
+				<tr><th scope="row">Admin</th><td>Everything</td><td>Yes</td><td>Yes</td></tr>
+				<tr><th scope="row">All domains</th><td>Everything</td><td>If you allow it</td><td>No</td></tr>
+				<tr><th scope="row">Some domains</th><td>Those domains, and labels you share</td><td>If you allow it</td><td>No</td></tr>
+				<tr><th scope="row">Some labels</th><td>Only mail with those labels</td><td>If you allow it</td><td>No</td></tr>
+			</tbody>
+		</table>
+	</div>
+</section>
+
+<section class="ink">
+	<div class="wrap">
+		<h2>What happens to a mail</h2>
+		<ol class="path">
+			<li><h3>It arrives</h3><p>Cloudflare Email Routing hands it to your Worker.</p></li>
+			<li><h3>It is kept</h3><p>The raw message is stored in R2 before anything else. If that fails, it is still forwarded where you asked, or the sender's server is told to try again.</p></li>
+			<li><h3>It is sorted</h3><p>A queue reads it, applies your rules and files it in your D1 database.</p></li>
+			<li><h3>It is answered</h3><p>You reply from the address it was sent to, through Cloudflare Email Sending.</p></li>
+		</ol>
+		<p class="own">All of it happens in your account. Passwords are stored as scrypt hashes, and mails are shown in a frame where scripts cannot run.</p>
+	</div>
+</section>
+
+<section id="setup" class="wrap">
+	<h2>Set it up</h2>
+	<p class="intro">You need a domain on Cloudflare and the Workers Paid plan.</p>
+	<ol class="steps">
+		<li><h3>Make an API token</h3><p>It lets the app list your domains and set up their mail. The guide names the <a href="https://github.com/leeminkhoi/MailHive#1-make-an-api-token">five permissions</a>.</p></li>
+		<li><h3>Press the button</h3><p>Cloudflare copies the code, asks for the token and for your first login, and makes the database, the storage and the queues.</p></li>
+		<li><h3>Bring in your domains</h3><p>Log in, open Settings, then Domains. Nothing about a domain changes until you press Set up.</p></li>
+	</ol>
+	<p class="buttons">
+		<a class="button" href="https://deploy.workers.cloudflare.com/?url=https://github.com/leeminkhoi/MailHive">Deploy to Cloudflare</a>
+		<a class="button plain" href="https://github.com/leeminkhoi/MailHive#set-up">Read the full guide</a>
+	</p>
+</section>
+
+<section id="questions" class="wrap questions">
+	<h2>Questions</h2>
+	<div>
+		<details><summary>What does it cost?</summary><p>MailHive is free, under the MIT licence. You pay Cloudflare for the Workers Paid plan and for what you use beyond it: storage, sending, and translation if you use it.</p></details>
+		<details><summary>How long is mail kept?</summary><p>30 days, unless you change it. Older mail is deleted for good every day, whatever folder it is in, so raise the number before you use MailHive as an archive.</p></details>
+		<details><summary>Can I use Outlook or Apple Mail with it?</summary><p>No. There is no IMAP or POP. You read and answer in the web app, on a computer or a phone.</p></details>
+		<details><summary>What happens to the mailbox my domain has now?</summary><p>Email Routing changes the MX records of a domain, so new mail no longer goes to the old mailbox. Mail that is already there stays there.</p></details>
+		<details><summary>Does an AI read my mail?</summary><p>Only when somebody presses Translate, and then only that mail. Workers AI does it by default; you can enter a key of another provider. Sorting works without AI.</p></details>
+		<details><summary>Can I send newsletters?</summary><p>No, it is for answering people, one mail at a time.</p></details>
+	</div>
+</section>
+
+<footer>
+	<div class="wrap">
+		<p><strong>MailHive</strong> is open source under the <a href="https://github.com/leeminkhoi/MailHive/blob/main/LICENSE">MIT licence</a>. It is not made or endorsed by Cloudflare.</p>
+		<p><a href="https://github.com/leeminkhoi/MailHive">Code</a> <a href="https://github.com/leeminkhoi/MailHive/issues">Report a problem</a></p>
+	</div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

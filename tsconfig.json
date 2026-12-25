@@ -1,0 +1,14 @@
+{
+	"compilerOptions": {
+		"target": "es2026",
+		"lib": ["es2026"],
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"types": ["node", "./worker-configuration.d.ts", "@cloudflare/vitest-plugin/types"],
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"skipLibCheck": true,
+		"noEmit": true
+	},
+	"include": ["src", "test", "worker-configuration.d.ts"]
+}

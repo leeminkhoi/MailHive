@@ -1,0 +1,45 @@
+{
+  "name": "mailhive",
+  "description": "A team mailbox for all your domains, in your own Cloudflare account",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build && wrangler dev --var WORKER_NAME:mailhive",
+    "deploy": "node scripts/deploy.mjs",
+    "types": "wrangler types --strict-vars=false",
+    "typecheck": "npm run types && tsc --noEmit && tsc -p ui",
+    "test": "node test/run.mjs"
+  },
+  "cloudflare": {
+    "bindings": {
+      "CLOUDFLARE_API_TOKEN": { "description": "Lets the app list your domains and set up their mail. [Create a token](https://dash.cloudflare.com/profile/api-tokens) with: Zone Read, Zone Settings Read, Email Routing Rules Edit, Email Sending Edit, DNS Edit." },
+      "ADMIN_EMAIL": { "description": "Your email address, to log in to the app the first time." },
+      "ADMIN_PASSWORD": { "description": "Your password for the first login, at least 10 characters. You can change it in the app." }
+    }
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@tiptap/extension-placeholder": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "hono": "^5.0.5",
+    "postal-mime": "^4.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.177.0"
+  }
+}

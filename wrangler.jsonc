@@ -1,0 +1,56 @@
+// Works as it is; README.md says what you may want to change. Deploy with `npm run deploy`, not with wrangler alone.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "mailhive",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat"], // node:crypto scrypt (passwords)
+	"observability": { "enabled": true },
+	"workers_dev": true, // an address ending in workers.dev; may be false once "routes" has one of your own
+	"preview_urls": false,
+	// "routes": [{ "pattern": "mail.example.com", "custom_domain": true }],
+	"assets": { "directory": "dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+	// Password tries, per account and per IP address.
+	"ratelimits": [{ "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+	// Mail older than this is deleted for good every day (D1 row + its R2 files).
+	// CLOUDFLARE_WRITES: "off" in .dev.vars, so a local run never changes the real domains.
+	// DEFAULT_FORWARD: a domain that is new here also forwards its mail there; a verified address of Email Routing. "" = nowhere.
+	// APP_NAME, LANGUAGE ("vi" or "en", until somebody picks another), SECTION_NAME: built into the pages, so build again after a change.
+	// APP_URL: told to the push services of the browsers.
+	// SECTION_NAME, SECTION_WORKER: a second section with the mail of another Worker (README); "" = none.
+	"vars": {
+		"APP_NAME": "My Mail",
+		"APP_URL": "https://mail.example.com",
+		"LANGUAGE": "en",
+		"RETENTION_DAYS": 30,
+		"CLOUDFLARE_WRITES": "on",
+		"DEFAULT_FORWARD": "",
+		"SECTION_NAME": "",
+		"SECTION_WORKER": ""
+	},
+	// Secrets, never written here: CLOUDFLARE_API_TOKEN, ADMIN_EMAIL, ADMIN_PASSWORD (.dev.vars.example).
+	// Without "remote", a local run only simulates sending.
+	"send_email": [{ "name": "EMAIL" }],
+	"ai": { "binding": "AI", "remote": true }, // translation (src/translate.ts); there is no local one
+	"triggers": { "crons": ["30 21 * * *", "*/10 * * * *"] }, // 21:30 UTC: old mail deleted; every 10 minutes: new domains (src/index.ts)
+	"d1_databases": [{ "binding": "DB", "database_name": "mailhive", "migrations_dir": "migrations" }],
+	"r2_buckets": [
+		{ "binding": "MAIL", "bucket_name": "mailhive" }
+		// With a second section, the bucket of the other Worker, only read; add a comma above:
+		// { "binding": "DASH_MAIL", "bucket_name": "other-bucket" }
+	],
+	"queues": {
+		"producers": [{ "binding": "QUEUE", "queue": "mailhive" }],
+		"consumers": [
+			{
+				"queue": "mailhive",
+				"max_batch_size": 10,
+				"max_batch_timeout": 1,
+				"max_retries": 20,
+				"dead_letter_queue": "mailhive-dlq"
+			},
+			// Last try, else the mail is listed as failed. Retried hourly while D1 itself is down.
+			{ "queue": "mailhive-dlq", "max_batch_size": 10, "max_batch_timeout": 1, "max_retries": 100 }
+		]
+	}
+}
