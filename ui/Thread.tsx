@@ -152,7 +152,9 @@ function Message({ email, open, onToggle, children }: { email: EmailItem; open: 
 	const [error, setError] = useState(false);
 	const [translated, setTranslated] = useState<Translation | null>(null);
 	const [showing, setShowing] = useState<"original" | "busy" | "translation">("original");
+	const [details, setDetails] = useState(false); // a small screen shows one line of the addresses until asked
 	const into = look("translation") as "vi" | "en";
+	const translateInto = into === "en" ? t("Dịch sang tiếng Anh") : t("Dịch sang tiếng Việt");
 	const translate = () => {
 		if (translated) return setShowing("translation");
 		setShowing("busy");
@@ -167,6 +169,7 @@ function Message({ email, open, onToggle, children }: { email: EmailItem; open: 
 	// A mailing list or a hidden copy names other people than the address it came in on.
 	const via = email.outgoing || !full || [...to, ...listed.flat()].includes(email.to_address) ? [] : [email.to_address];
 	const addresses = ([[t("Từ"), split(email.from_address)], [t("Tới"), to], ["Cc", listed[1]], ["Bcc", listed[2]], [t("Nhận tại"), via]] as const).filter(([, list]) => list.length);
+	const line = addresses.find(([, list]) => list === to) ?? addresses[0];
 	const name = email.from_name || email.from_address || t("Không rõ người gửi");
 
 	return (
@@ -183,31 +186,32 @@ function Message({ email, open, onToggle, children }: { email: EmailItem; open: 
 				{open ? <CaretUpIcon size={14} /> : <CaretDownIcon size={14} />}
 			</button>
 			{open && (
-				<dl className="addresses">
-					{addresses.map(([label, list]) => (
-						<div key={label}>
-							<dt>{label}</dt>
-							<dd>
-								{list.map((address, i) => <button key={i} title={t("Bấm để chép")} aria-label={t("Chép {0}", address)} onClick={() => copy(address, shell)}><span>{address}</span><CopyIcon size={13} /></button>)}
-								{list.length > 1 && <button className="link" onClick={() => copy(list.join(", "), shell)}>{t("Chép cả {0}", list.length)}</button>}
-							</dd>
+				<div className={`meta ${details ? "all" : ""}`}>
+					{line && <button className="brief" aria-expanded={details} onClick={() => setDetails(!details)}><span>{line[0]} {line[1][0]}{line[1].length > 1 && ` +${line[1].length - 1}`}</span>{details ? <CaretUpIcon size={12} /> : <CaretDownIcon size={12} />}</button>}
+					<dl className="addresses">
+						{addresses.map(([label, list]) => (
+							<div key={label}>
+								<dt>{label}</dt>
+								<dd>
+									{list.map((address, i) => <button key={i} title={t("Bấm để chép")} aria-label={t("Chép {0}", address)} onClick={() => copy(address, shell)}><span>{address}</span><CopyIcon size={13} /></button>)}
+									{list.length > 1 && <button className="link" onClick={() => copy(list.join(", "), shell)}>{t("Chép cả {0}", list.length)}</button>}
+								</dd>
+							</div>
+						))}
+					</dl>
+					{full && !full.failed && (
+						<div className="translate">
+							{showing === "translation"
+								? <><button onClick={() => setShowing("original")}><TranslateIcon size={16} />{t("Xem bản gốc")}</button><span className="soft">{translated!.cut ? t("Máy dịch, có thể sai. Thư quá dài nên chỉ dịch phần đầu.") : t("Máy dịch, có thể sai.")}</span></>
+								: <button disabled={showing === "busy"} aria-label={showing === "busy" ? undefined : translateInto} onClick={translate}><TranslateIcon size={16} />{showing === "busy" ? t("Đang dịch") : <><span className="not-small">{translateInto}</span><span className="just-small">{t("Dịch")}</span></>}</button>}
 						</div>
-					))}
-				</dl>
+					)}
+				</div>
 			)}
 			{open && (
 				<div className="body">
 					{error && <p className="bad" role="alert">{t("Không tải được nội dung. Đóng thư rồi mở lại.")}</p>}
-					{full && (full.failed ? <p className="bad">{t("Hệ thống không đọc được nội dung thư này. Tải thư gốc để xem.")}</p> : (
-						<>
-							<div className="translate">
-								{showing === "translation"
-									? <><button onClick={() => setShowing("original")}><TranslateIcon size={16} />{t("Xem bản gốc")}</button><span className="soft">{translated!.cut ? t("Máy dịch, có thể sai. Thư quá dài nên chỉ dịch phần đầu.") : t("Máy dịch, có thể sai.")}</span></>
-									: <button disabled={showing === "busy"} onClick={translate}><TranslateIcon size={16} />{showing === "busy" ? t("Đang dịch") : into === "en" ? t("Dịch sang tiếng Anh") : t("Dịch sang tiếng Việt")}</button>}
-							</div>
-							<MailBody email={showing === "translation" ? { ...full, html_body: translated!.html ?? null, text_body: translated!.text ?? null } : full} />
-						</>
-					))}
+					{full && (full.failed ? <p className="bad">{t("Hệ thống không đọc được nội dung thư này. Tải thư gốc để xem.")}</p> : <MailBody email={showing === "translation" ? { ...full, html_body: translated!.html ?? null, text_body: translated!.text ?? null } : full} />)}
 					{full && full.attachments.length > 0 && (
 						<ul className="files">
 							{full.attachments.map((file, index) => (

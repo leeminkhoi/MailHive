@@ -4,6 +4,8 @@ What changed in each version of MailHive, newest first. What the numbers mean is
 
 ## Unreleased
 
+- On a phone a mail starts higher on the screen: smaller title, labels on one line, addresses folded into one line, a short translate button
+
 ## 0.1.2 (2026-12-25)
 
 - Mails open faster: a mail is asked for when the pointer rests on it or a finger touches it, its text no longer waits for the conversation, and the last 30 stay at hand
