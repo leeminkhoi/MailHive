@@ -616,6 +616,7 @@ export const EN = {
 	"Tạo {0}": "Created {0}",
 	"Dùng gần nhất {0}": "Last used {0}",
 	"Chưa dùng lần nào": "Never used",
+	"Thao tác khác": "More actions",
 	"Dịch": "Translate",
 	"Ảnh từ bên ngoài đang bị chặn": "Remote pictures are blocked",
 	"Dịch sang tiếng Việt": "Translate to Vietnamese",

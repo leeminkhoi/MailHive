@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArchiveIcon, ArrowBendDoubleUpLeftIcon, ArrowBendUpLeftIcon, ArrowBendUpRightIcon, ArrowLeftIcon, CaretDownIcon, CaretUpIcon, CopyIcon, DownloadSimpleIcon, EnvelopeSimpleIcon, FunnelIcon, PaperclipIcon, StarIcon, TranslateIcon, TrashIcon, TrayIcon, WarningOctagonIcon, XIcon } from "@phosphor-icons/react";
+import { ArchiveIcon, ArrowBendDoubleUpLeftIcon, ArrowBendUpLeftIcon, ArrowBendUpRightIcon, ArrowLeftIcon, CaretDownIcon, CaretUpIcon, CopyIcon, DotsThreeVerticalIcon, DownloadSimpleIcon, EnvelopeSimpleIcon, FunnelIcon, PaperclipIcon, StarIcon, TranslateIcon, TrashIcon, TrayIcon, WarningOctagonIcon, XIcon } from "@phosphor-icons/react";
 import { api } from "./api";
 import { domainStyle } from "./domainStyle";
 import { t } from "./i18n";
@@ -79,8 +79,14 @@ export function Thread({ id, route }: { id: number; route: Route }) {
 		s: star,
 		"#": () => current.folder !== "trash" && move("trash"),
 	};
-	const answers = (original: EmailItem) => me.canSend && !original.failed && (
-		<div className="answers">
+	const likeThis = me.role === "admin" && from && (
+		<>
+			<button onClick={() => go(rulesPath({ from, ...(subject && { subject }) }))}><FunnelIcon size={16} />{t("Tạo quy tắc")}</button>
+			<button onClick={trashLike}><TrashIcon size={16} />{t("Xoá thư giống thế này")}</button>
+		</>
+	);
+	const answers = (original: EmailItem, className: string) => me.canSend && !original.failed && (
+		<div className={className}>
 			<button onClick={() => answer("reply", original)}><ArrowBendUpLeftIcon size={16} />{t("Trả lời")}</button>
 			<button onClick={() => answer("reply_all", original)}><ArrowBendDoubleUpLeftIcon size={16} />{t("Trả lời tất cả")}</button>
 			<button onClick={() => answer("forward", original)}><ArrowBendUpRightIcon size={16} />{t("Chuyển tiếp")}</button>
@@ -93,13 +99,13 @@ export function Thread({ id, route }: { id: number; route: Route }) {
 				<IconButton label={t("Về danh sách")} className="only-small" icon={<ArrowLeftIcon size={18} />} onClick={close} />
 				{me.canSend && !last.failed && (
 					<>
-						<IconButton label={t("Trả lời")} icon={<ArrowBendUpLeftIcon size={18} />} onClick={() => answer("reply", last)} />
+						<IconButton label={t("Trả lời")} className="not-small" icon={<ArrowBendUpLeftIcon size={18} />} onClick={() => answer("reply", last)} />
 						<IconButton label={t("Trả lời tất cả")} className="not-small" icon={<ArrowBendDoubleUpLeftIcon size={18} />} onClick={() => answer("reply_all", last)} />
 						<IconButton label={t("Chuyển tiếp")} className="not-small" icon={<ArrowBendUpRightIcon size={18} />} onClick={() => answer("forward", last)} />
 						<span className="rule" />
 					</>
 				)}
-				<IconButton label={current.starred ? t("Bỏ sao") : t("Gắn sao")} className={`star ${current.starred ? "on" : ""}`} icon={<StarIcon size={18} weight={current.starred ? "fill" : "regular"} />} onClick={star} />
+				<IconButton label={current.starred ? t("Bỏ sao") : t("Gắn sao")} className={`star not-small ${current.starred ? "on" : ""}`} icon={<StarIcon size={18} weight={current.starred ? "fill" : "regular"} />} onClick={star} />
 				<IconButton label={t("Đánh dấu chưa đọc")} icon={<EnvelopeSimpleIcon size={18} />} onClick={() => { close(); api.update({ ids: [current.id], read: false }).then(refresh, failed); }} />
 				{["inbox", "sent"].includes(current.folder) ? <IconButton label={t("Lưu trữ")} icon={<ArchiveIcon size={18} />} onClick={() => move("archive")} /> : <IconButton label={t("Về Hộp thư đến")} icon={<TrayIcon size={18} />} onClick={() => move("inbox")} />}
 				{current.folder !== "spam" && <IconButton label={t("Đánh dấu spam")} className="not-small" icon={<WarningOctagonIcon size={18} />} onClick={() => move("spam")} />}
@@ -107,11 +113,17 @@ export function Thread({ id, route }: { id: number; route: Route }) {
 				<LabelMenu has={(id) => thread.labels.includes(id)} onSet={label} />
 				<span className="grow" />
 				{current.folder !== "trash" && <IconButton label={t("Xoá")} icon={<TrashIcon size={18} />} onClick={() => move("trash")} />}
+				<Menu label={t("Thao tác khác")} className="icon just-small" icon={<DotsThreeVerticalIcon size={20} weight="bold" />}>
+					{likeThis}
+					{current.folder !== "spam" && <button onClick={() => move("spam")}><WarningOctagonIcon size={16} />{t("Đánh dấu spam")}</button>}
+					{thread.emails[0]!.subject && <button onClick={() => copy(thread.emails[0]!.subject!, shell)}><CopyIcon size={16} />{t("Chép tiêu đề")}</button>}
+				</Menu>
 				<IconButton label={t("Đóng thư")} className="not-small" icon={<XIcon size={18} />} onClick={close} />
 			</div>
 			<div className="scroll">
 				<header className="title">
-					<h1>{thread.emails[0]!.subject || t("Không có tiêu đề")}{thread.emails[0]!.subject && <IconButton label={t("Chép tiêu đề")} icon={<CopyIcon size={16} />} onClick={() => copy(thread.emails[0]!.subject!, shell)} />}</h1>
+					<h1>{thread.emails[0]!.subject || t("Không có tiêu đề")}{thread.emails[0]!.subject && <IconButton label={t("Chép tiêu đề")} className="not-small" icon={<CopyIcon size={16} />} onClick={() => copy(thread.emails[0]!.subject!, shell)} />}</h1>
+					<IconButton label={current.starred ? t("Bỏ sao") : t("Gắn sao")} className={`star just-small ${current.starred ? "on" : ""}`} icon={<StarIcon size={18} weight={current.starred ? "fill" : "regular"} />} onClick={star} />
 					<div className="tags">
 						<button className="tag" title={t("Chỉ xem thư của domain này")} style={domainStyle(last.domain)} onClick={() => go(mailPath({ ...route, domain: last.domain }))}>{last.domain}</button>
 						{thread.emails.length > 1 && <span className="not-small" title={t("{0} thư trong hội thoại", thread.emails.length)}>{t("{0} thư", thread.emails.length)}</span>}
@@ -120,12 +132,7 @@ export function Thread({ id, route }: { id: number; route: Route }) {
 								<KindItems current={kind?.key ?? null} onPick={(to) => api.categorise([received.id], to?.key ?? "").then(() => { refresh(); notify(categorised(to)); }, failed)} />
 							</Menu>
 						)}
-						{me.role === "admin" && from && (
-							<Menu label={t("Lọc thư giống thế này")} className="kind" icon={<><FunnelIcon size={14} /><span className="not-small">{t("Lọc")}</span><CaretDownIcon size={11} /></>}>
-								<button onClick={() => go(rulesPath({ from, ...(subject && { subject }) }))}><FunnelIcon size={16} />{t("Tạo quy tắc")}</button>
-								<button onClick={trashLike}><TrashIcon size={16} />{t("Xoá thư giống thế này")}</button>
-							</Menu>
-						)}
+						{likeThis && <Menu label={t("Lọc thư giống thế này")} className="kind not-small" icon={<><FunnelIcon size={14} />{t("Lọc")}<CaretDownIcon size={11} /></>}>{likeThis}</Menu>}
 						<LabelChips ids={thread.labels} onRemove={(id) => label(id, false)} />
 					</div>
 				</header>
@@ -138,10 +145,11 @@ export function Thread({ id, route }: { id: number; route: Route }) {
 				))}
 				{thread.emails.toReversed().map((email) => (
 					<Message key={email.id} email={email} open={opened.has(email.id)} onToggle={() => setOpened(new Set(opened.has(email.id) ? [...opened].filter((x) => x !== email.id) : [...opened, email.id]))}>
-						{answers(email)}
+						{answers(email, email.id === last.id ? "answers not-small" : "answers")}
 					</Message>
 				))}
 			</div>
+			{answers(last, "answer-bar just-small")}
 		</article>
 	);
 }
@@ -152,7 +160,7 @@ function Message({ email, open, onToggle, children }: { email: EmailItem; open: 
 	const [error, setError] = useState(false);
 	const [translated, setTranslated] = useState<Translation | null>(null);
 	const [showing, setShowing] = useState<"original" | "busy" | "translation">("original");
-	const [details, setDetails] = useState(false); // a small screen shows one line of the addresses until asked
+	const [details, setDetails] = useState(false); // one line of the addresses until asked
 	const into = look("translation") as "vi" | "en";
 	const translateInto = into === "en" ? t("Dịch sang tiếng Anh") : t("Dịch sang tiếng Việt");
 	const translate = () => {

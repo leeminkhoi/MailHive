@@ -101,7 +101,8 @@ textarea { resize: vertical; }
 .menu-list [aria-current] { background: var(--blue-side); color: var(--blue-deep); }
 .shell { flex: 1; min-height: 0; display: grid; grid-template-columns: 252px minmax(0, 1fr); padding-left: var(--safe-left); background: var(--side); }
 .content { min-width: 0; min-height: 0; display: flex; flex-direction: column; margin: 0 calc(8px + var(--safe-right)) max(8px, var(--safe-bottom)) 0; overflow: clip; background: var(--paper); border: 1px solid var(--line); border-radius: 14px; }
-.scrim, .only-small, .just-small, .brief { display: none; }
+.scrim, .only-small, .just-small { display: none; }
+.menu:has(> .just-small) { display: none; } /* on its own: in one list the build gives all of them its weight */
 .sidebar { min-height: 0; display: flex; flex-direction: column; background: var(--side); }
 @media (hover: hover) { .brand:hover { background: none; } }
 .brand { flex: none; width: 244px; display: flex; align-items: center; gap: 10px; padding: 0 0 0 18px; justify-content: flex-start; border: 0; background: none; font-size: calc(17px * var(--text)); font-weight: 600; }
@@ -272,7 +273,7 @@ button.tag { min-height: 26px; border: 0; }
 .thread > .bar { padding: 0 12px; }
 .rule { width: 1px; height: 20px; margin: 0 7px; background: var(--line); }
 .thread > .scroll { flex: 1; overflow: auto; }
-.title { padding: 20px 26px 16px; border-bottom: 1px solid var(--line); }
+.title { padding: 14px 26px 10px; border-bottom: 1px solid var(--line); }
 .title h1 { overflow-wrap: anywhere; }
 .title h1 .icon { width: 28px; min-height: 28px; margin-left: 4px; vertical-align: middle; }
 .title .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; color: var(--soft); font-size: calc(13px * var(--text)); }
@@ -283,13 +284,19 @@ button.tag { min-height: 26px; border: 0; }
 .draft-card > span:not(.link) { flex: 1; min-width: 0; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--soft); }
 .message { border-bottom: 1px solid var(--line); }
 .head { width: 100%; justify-content: flex-start; align-items: flex-start; gap: 12px; padding: 13px 26px; border: 0; border-radius: 0; background: none; text-align: left; font-weight: 400; }
-.message.open .head { background: none; padding-top: 18px; }
+.message.open .head { background: none; padding-top: 14px; }
 .head .who { flex: 1; min-width: 0; display: grid; }
 .head .who > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(13px * var(--text)); }
 .head .who > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.open .head .who > b { white-space: normal; overflow-wrap: anywhere; }
-.open .head { align-items: center; padding-bottom: 4px; }
-.addresses { display: grid; gap: 1px; max-height: 180px; overflow: auto; margin: 0; padding: 0 26px 6px 72px; font-size: calc(13px * var(--text)); }
+.open .head { align-items: flex-start; padding-bottom: 0; }
+.open .head > svg { margin-top: 5px; }
+.addresses { display: grid; gap: 1px; max-height: 180px; overflow: auto; order: 1; width: 100%; margin: 0; padding: 0 0 6px; font-size: calc(13px * var(--text)); }
+/* One line until asked for all of it, right under the name: the mail itself starts high on the screen. */
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: -13px; padding: 0 26px 8px 72px; }
+.meta:not(.all) .addresses { display: none; }
+.brief { flex: 1; min-width: 0; justify-content: flex-start; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; color: var(--soft); font-size: calc(13px * var(--text)); font-weight: 400; }
+@media (hover: hover) { .brief:hover { background: none; color: var(--ink); } }
+.brief span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .addresses div { display: flex; align-items: baseline; gap: 6px; }
 .addresses dt { flex: none; min-width: 30px; color: var(--soft); }
 .addresses dd { flex: 1; min-width: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 4px; }
@@ -468,7 +475,9 @@ ul.people { overflow: visible; white-space: normal; }
 .panel :is(input, textarea, small, .address-input) { font-weight: 400; }
 .panel label small { color: var(--soft); }
 .panel > p { grid-column: 1 / -1; }
-.translate { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 4px 26px 22px 72px; }
+.translate { display: contents; }
+.translate button { min-height: 30px; padding: 0 12px; font-size: calc(13px * var(--text)); }
+.translate .soft { order: 2; width: 100%; font-size: calc(13px * var(--text)); }
 .address-input { display: flex; align-items: center; gap: 5px; color: var(--soft); overflow-wrap: anywhere; }
 .address-input input { flex: 0 1 130px; color: var(--ink); }
 
@@ -537,6 +546,9 @@ ul.people { overflow: visible; white-space: normal; }
 	.rows, .page, .thread > .scroll, .sidebar .scroll { overscroll-behavior: contain; }
 	.only-small { display: inline-flex; }
 	.just-small { display: inline; }
+	button.just-small { display: inline-flex; }
+	.menu:has(> .just-small) { display: block; }
+	.menu:has(> .not-small) { display: none; }
 	.not-small { display: none !important; }
 	button, .nav, select { min-height: 44px; }
 	button.icon { width: 44px; min-height: 44px; }
@@ -553,7 +565,6 @@ ul.people { overflow: visible; white-space: normal; }
 	.sidebar .scroll .nav, .sidebar .scroll .nav.sub { min-height: 42px; }
 	.title .label { line-height: 34px; }
 	.label button { width: 34px; min-height: 34px; margin-right: -8px; }
-	.title h1 .icon { width: 40px; min-height: 40px; margin: -8px 0; }
 	button.tag, button.kind { min-height: 40px; }
 	.raw { min-height: 40px; }
 	.files li > a { min-height: 44px; }
@@ -616,26 +627,29 @@ ul.people { overflow: visible; white-space: normal; }
 	.field { gap: 4px; }
 	.field > label { width: 52px; white-space: nowrap; }
 	.thread .rule { display: none; }
+	.thread > .scroll:has(+ .answer-bar) { padding-bottom: 0; }
+	.thread > .bar > .only-small { order: -2; }
+	.thread > .bar > .grow { order: -1; }
+	.answer-bar { flex: none; display: flex; gap: 6px; padding: 8px 10px calc(8px + var(--safe-bottom)); border-top: 1px solid var(--line); background: var(--paper); }
+	.answer-bar button { flex: 1 1 auto; min-width: 0; gap: 6px; padding: 0 8px; border: 0; border-radius: 99px; background: var(--blue-side); color: var(--blue-deep); font-size: calc(13px * var(--text)); white-space: nowrap; }
+	[data-size="large"] .answer-bar svg { display: none; }
+	#root:has(.answer-bar) .toasts { bottom: calc(72px + var(--safe-bottom)); }
 	.title, .head, .draft-card { padding-inline: 16px; }
 	.body { padding: 4px 16px 20px; }
 	/* What stands above a mail stays low, so the mail itself starts high on the screen. */
-	.title { padding-block: 10px 6px; }
+	.title { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 8px; padding-block: 10px 6px; }
+	.title > .star { margin: -8px -12px -8px 0; }
 	.title h1 { font-size: calc(17px * var(--text)); }
-	.title .tags { flex-wrap: nowrap; gap: 8px; margin: 2px -16px 0; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+	.title .tags { grid-column: 1 / -1; flex-wrap: nowrap; gap: 8px; margin: 2px -16px 0; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
 	.title .tags > * { flex: none; }
 	.title .menu-list { left: 16px; }
 	.title .tag { display: block; max-width: 34vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 0 16px; }
-	.brief { flex: 1; min-width: 0; display: flex; justify-content: flex-start; gap: 6px; min-height: 40px; padding: 0 0 0 46px; border: 0; background: none; color: var(--soft); font-size: calc(13px * var(--text)); font-weight: 400; }
-	.brief span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.brief svg { flex: none; }
-	.addresses { order: 1; width: 100%; padding: 0 0 6px; }
-	.meta:not(.all) .addresses { display: none; }
-	.translate { display: contents; }
-	.translate button { min-height: 40px; padding: 0 12px; font-size: calc(13px * var(--text)); }
-	.translate .soft { order: 2; width: 100%; font-size: calc(13px * var(--text)); }
+	.meta { gap: 0 8px; margin-top: 0; padding: 0 16px; }
+	.brief { min-height: 40px; padding-left: 46px; }
+	.translate button { min-height: 40px; }
 	.addresses button { min-height: 36px; }
-	.message.open .head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0 12px; padding-block: 10px 0; }
+	.message.open .head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 0 12px; padding-block: 10px 0; }
+	.open .head .who > b { white-space: normal; overflow-wrap: anywhere; }
 	.message.open .avatar { grid-row: 1 / span 2; }
 	.message.open .head time { grid-area: 2 / 2; }
 	.message.open .head > svg { grid-area: 1 / 4 / span 2; margin: 0; }
@@ -664,6 +678,7 @@ ul.people { overflow: visible; white-space: normal; }
 }
 @media (max-width: 359px) {
 	.thread > .bar .icon { width: 38px; }
+	.answer-bar svg { display: none; }
 	.list .bar .menu .icon, .list .bar > .icon { width: 38px; }
 	.filter-panel label { grid-column: 1 / -1; }
 }
