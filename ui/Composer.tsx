@@ -2,7 +2,7 @@ import Placeholder from "@tiptap/extension-placeholder";
 import { type Editor, EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { type KeyboardEvent, type RefObject, useEffect, useRef, useState } from "react";
-import { ArrowClockwiseIcon, ArrowCounterClockwiseIcon, LinkSimpleIcon, ListBulletsIcon, ListNumbersIcon, MinusIcon, PaperclipIcon, PaperPlaneTiltIcon, QuotesIcon, TextBIcon, TextItalicIcon, TextStrikethroughIcon, TextUnderlineIcon, TrashIcon, XIcon } from "@phosphor-icons/react";
+import { ArrowClockwiseIcon, ArrowCounterClockwiseIcon, CaretDownIcon, LinkSimpleIcon, ListBulletsIcon, ListNumbersIcon, MinusIcon, PaperclipIcon, PaperPlaneTiltIcon, QuotesIcon, TextBIcon, TextItalicIcon, TextStrikethroughIcon, TextUnderlineIcon, TrashIcon, XIcon } from "@phosphor-icons/react";
 import { api } from "./api";
 import { t } from "./i18n";
 import { IconButton } from "./Mail";
@@ -165,6 +165,9 @@ export default function Composer({ draft, fresh, closeRef, onClose }: { draft: D
 		set({ from_address: `${local && local !== old?.local ? local : (sender?.local ?? local)}@${next}` });
 	}
 
+	const state = sending ? t("Đang gửi") : status === "saving" ? t("Đang lưu") : status === "saved" ? t("Đã lưu nháp") : status === "failed" ? t("Chưa lưu được") : "";
+	const attachButton = (className: string) => <IconButton label={t("Đính kèm")} className={className} icon={<PaperclipIcon size={19} />} onClick={() => pick.current!.click()} />;
+
 	return (
 		<section className="composer" role="dialog" aria-label={TITLES[draft.mode]}
 			onKeyDown={(e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } else if (e.key === "Escape") tryClose(); }}
@@ -172,9 +175,12 @@ export default function Composer({ draft, fresh, closeRef, onClose }: { draft: D
 			onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOver(false)}
 			onDropCapture={(e) => { if (e.dataTransfer.files.length) { e.preventDefault(); e.stopPropagation(); setOver(false); attach(e.dataTransfer.files); } }}>
 			<header>
+				<IconButton label={t("Lưu và đóng")} className="just-small" icon={<XIcon size={20} />} onClick={tryClose} />
 				<h2>{TITLES[draft.mode]}</h2>
-				<span className="soft" role="status">{status === "saving" ? t("Đang lưu") : status === "saved" ? t("Đã lưu nháp") : status === "failed" ? t("Chưa lưu được") : ""}</span>
-				<IconButton label={t("Lưu và đóng")} icon={<XIcon size={18} />} onClick={tryClose} />
+				<span className="soft" role="status">{state}</span>
+				{attachButton("just-small")}
+				<button type="button" className="primary send just-small" aria-label={t("Gửi")} disabled={sending || uploading > 0} onClick={send}><PaperPlaneTiltIcon size={19} weight="fill" /></button>
+				<IconButton label={t("Lưu và đóng")} className="not-small" icon={<XIcon size={18} />} onClick={tryClose} />
 			</header>
 			<div className="sheet">
 			<div className="fields">
@@ -190,7 +196,7 @@ export default function Composer({ draft, fresh, closeRef, onClose }: { draft: D
 					</select>
 				</div>
 				<Recipients id="to" label={t("Tới")} value={text.to_list} onChange={(to_list) => set({ to_list })} autoFocus={draft.mode === "new" || draft.mode === "forward"}>
-					{!copies && <button type="button" className="text" onClick={() => setCopies(true)}>Cc, Bcc</button>}
+					{!copies && <button type="button" className="text copies" aria-label="Cc, Bcc" onClick={() => setCopies(true)}><span className="not-small">Cc, Bcc</span><CaretDownIcon className="just-small" size={14} /></button>}
 				</Recipients>
 				{copies && <Recipients id="cc" label="Cc" value={text.cc_list} onChange={(cc_list) => set({ cc_list })} />}
 				{copies && <Recipients id="bcc" label="Bcc" value={text.bcc_list} onChange={(bcc_list) => set({ bcc_list })} />}
@@ -217,12 +223,11 @@ export default function Composer({ draft, fresh, closeRef, onClose }: { draft: D
 			)}
 			</div>
 			{error && <p className="error" role="alert">{error}</p>}
-			<Toolbar editor={editor} />
 			<footer>
-				<button type="button" className="primary" title="Ctrl + Enter" disabled={sending || uploading > 0} onClick={send}><PaperPlaneTiltIcon size={17} />{sending ? t("Đang gửi") : t("Gửi")}</button>
-				<button type="button" onClick={() => pick.current!.click()}><PaperclipIcon size={17} />{t("Đính kèm")}</button>
+				<button type="button" className="primary send not-small" title="Ctrl + Enter" disabled={sending || uploading > 0} onClick={send}><PaperPlaneTiltIcon size={17} />{sending ? t("Đang gửi") : t("Gửi")}</button>
+				<Toolbar editor={editor} />
+				{attachButton("not-small")}
 				<input ref={pick} type="file" multiple hidden onChange={(e) => { attach([...e.target.files!]); e.target.value = ""; }} />
-				<span className="grow" />
 				<IconButton label={t("Bỏ thư nháp")} icon={<TrashIcon size={18} />} onClick={discard} />
 			</footer>
 			{over && <div className="drop">{t("Thả tệp để đính kèm")}</div>}
@@ -248,7 +253,7 @@ function Recipients({ id, label, value, onChange, autoFocus, children }: { id: s
 	return (
 		<div className="field">
 			<label htmlFor={id}>{label}</label>
-			<div className="chips">
+			<div className="chips" onClick={(e) => e.target === e.currentTarget && e.currentTarget.querySelector("input")!.focus()}>
 				{list.map((address) => (
 					<span key={address} className={`chip ${/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address) ? "" : "wrong"}`}>{address}
 						<button type="button" aria-label={t("Bỏ {0}", address)} onClick={() => onChange(list.filter((a) => a !== address).join(", "))}><XIcon size={12} /></button>

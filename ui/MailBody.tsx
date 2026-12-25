@@ -45,7 +45,7 @@ export function MailBody({ email }: { email: Email }) {
 	return (
 		<>
 			{remote && !images && (
-				<p className="images"><ImageIcon size={18} /><span className="not-small">{t("Ảnh từ bên ngoài đang bị chặn để người gửi không biết bạn đã mở thư.")}</span><span className="just-small">{t("Ảnh từ bên ngoài đang bị chặn")}</span><button onClick={() => setImages(true)}>{t("Hiện ảnh")}</button></p>
+				<p className="images"><button className="text" onClick={() => setImages(true)}><ImageIcon size={18} />{t("Hiện ảnh")}</button><span className="not-small">{t("Ảnh từ bên ngoài đang bị chặn để người gửi không biết bạn đã mở thư.")}</span></p>
 			)}
 			{/* allow-same-origin only lets this page measure the frame. Never add allow-scripts next to it. */}
 			<iframe

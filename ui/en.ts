@@ -618,7 +618,6 @@ export const EN = {
 	"Chưa dùng lần nào": "Never used",
 	"Thao tác khác": "More actions",
 	"Dịch": "Translate",
-	"Ảnh từ bên ngoài đang bị chặn": "Remote pictures are blocked",
 	"Dịch sang tiếng Việt": "Translate to Vietnamese",
 	"Dịch sang tiếng Anh": "Translate to English",
 	"Dịch thư": "Translation",

@@ -4,6 +4,9 @@ What changed in each version of MailHive, newest first. What the numbers mean is
 
 ## Unreleased
 
+- Writing a mail: on a phone send and attach are at the top and one line of buttons is left at the bottom, also above the keyboard; on a computer everything is on one line
+- Lighter buttons in a mail: show images and translate are plain links, and reply is a round button on a phone
+
 ## 0.1.4 (2026-12-25)
 
 - Reading a mail on a phone: reply, reply to all and forward stay at the bottom of the screen, the star is beside the title, and the rest is in one menu

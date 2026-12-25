@@ -87,7 +87,7 @@ export function Thread({ id, route }: { id: number; route: Route }) {
 	);
 	const answers = (original: EmailItem, className: string) => me.canSend && !original.failed && (
 		<div className={className}>
-			<button onClick={() => answer("reply", original)}><ArrowBendUpLeftIcon size={16} />{t("Trả lời")}</button>
+			<button aria-label={t("Trả lời")} onClick={() => answer("reply", original)}><ArrowBendUpLeftIcon size={16} /><span>{t("Trả lời")}</span></button>
 			<button onClick={() => answer("reply_all", original)}><ArrowBendDoubleUpLeftIcon size={16} />{t("Trả lời tất cả")}</button>
 			<button onClick={() => answer("forward", original)}><ArrowBendUpRightIcon size={16} />{t("Chuyển tiếp")}</button>
 		</div>
@@ -210,8 +210,8 @@ function Message({ email, open, onToggle, children }: { email: EmailItem; open: 
 					{full && !full.failed && (
 						<div className="translate">
 							{showing === "translation"
-								? <><button onClick={() => setShowing("original")}><TranslateIcon size={16} />{t("Xem bản gốc")}</button><span className="soft">{translated!.cut ? t("Máy dịch, có thể sai. Thư quá dài nên chỉ dịch phần đầu.") : t("Máy dịch, có thể sai.")}</span></>
-								: <button disabled={showing === "busy"} aria-label={showing === "busy" ? undefined : translateInto} onClick={translate}><TranslateIcon size={16} />{showing === "busy" ? t("Đang dịch") : <><span className="not-small">{translateInto}</span><span className="just-small">{t("Dịch")}</span></>}</button>}
+								? <><button className="text" onClick={() => setShowing("original")}><TranslateIcon size={16} />{t("Xem bản gốc")}</button><span className="soft">{translated!.cut ? t("Máy dịch, có thể sai. Thư quá dài nên chỉ dịch phần đầu.") : t("Máy dịch, có thể sai.")}</span></>
+								: <button className="text" disabled={showing === "busy"} aria-label={showing === "busy" ? undefined : translateInto} onClick={translate}><TranslateIcon size={16} />{showing === "busy" ? t("Đang dịch") : <><span className="not-small">{translateInto}</span><span className="just-small">{t("Dịch")}</span></>}</button>}
 						</div>
 					)}
 				</div>
