@@ -3,7 +3,7 @@ import { OutsideError } from "./ai";
 import { type AppEnv, domainsOf, requireAdmin, visibleTo } from "./auth";
 import { DELETE_BATCH, deleteEmails } from "./delete";
 import { FOLDERS } from "./folders";
-import type { StoredAttachment } from "./inbound";
+import { readRecipientNames, type StoredAttachment } from "./inbound";
 import { searchSql } from "./search";
 import { domainList } from "./text";
 import { translate } from "./translate";
@@ -27,6 +27,7 @@ export type EmailRecord = Record<string, unknown> & {
 	thread_id: string | null;
 	to_list: string | null;
 	cc_list: string | null;
+	recipient_names: string | null;
 	reply_to: string | null;
 	html_body: string | null;
 	text_body: string | null;
@@ -267,8 +268,9 @@ const emailId = (c: Context<AppEnv>) => Number(c.req.param("id")) || 0;
 mailbox.get("/emails/:id", async (c) => {
 	const email = await findEmail(c, emailId(c));
 	if (!email) return c.json({ error: "Not found" }, 404);
-	const { search_text, subject_key, from_key, ...rest } = email;
-	return c.json(rest);
+	const { search_text, subject_key, from_key, recipient_names, ...rest } = email;
+	const names = recipient_names ? JSON.parse(recipient_names) : email.outgoing ? {} : await readRecipientNames(c.env, email.id, email.raw_key).catch(() => ({}));
+	return c.json({ ...rest, names });
 });
 
 /** {to: "vi" | "en"} */

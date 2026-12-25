@@ -93,6 +93,7 @@ export async function store(job: Job, env: Env): Promise<void> {
 		received_at: job.receivedAt,
 		to_list: clip(addresses(mail.to), MAX_REFERENCES_BYTES),
 		cc_list: clip(addresses(mail.cc), MAX_REFERENCES_BYTES),
+		recipient_names: JSON.stringify(recipientNames(mail)),
 		reply_to: clip(addresses(mail.replyTo), MAX_HEADER_BYTES),
 		thread_id: thread ?? job.rawKey,
 		dash: Number(job.dash ?? false),
@@ -108,8 +109,27 @@ export async function store(job: Job, env: Env): Promise<void> {
 	await announce(env, job.rawKey);
 }
 
+const people = (list: Address[] | undefined) => (list ?? []).flatMap((entry) => entry.group ?? [entry]);
 const addresses = (list: Address[] | undefined) =>
-	(list ?? []).flatMap((entry) => entry.group ?? [entry]).flatMap((entry) => (entry.address ? [entry.address.toLowerCase()] : [])).join(", ");
+	people(list).flatMap((entry) => (entry.address ? [entry.address.toLowerCase()] : [])).join(", ");
+
+/** What the sender calls the people in To and Cc, by address. */
+function recipientNames(mail: { to?: Address[]; cc?: Address[] }): Record<string, string> {
+	const named = [...people(mail.to), ...people(mail.cc)].slice(0, 100).flatMap(({ address, name }) => (address && name && !name.includes("@") ? [[address.toLowerCase(), name.slice(0, 100)]] : []));
+	return Object.fromEntries(named);
+}
+
+const HEADER_BYTES = 64 * 1024;
+/** The same for a mail that came before they were kept: read from the top of its .eml, then kept. */
+export async function readRecipientNames(env: Env, id: number, rawKey: string): Promise<Record<string, string>> {
+	const object = await env.MAIL.get(rawKey, { range: { offset: 0, length: HEADER_BYTES } });
+	if (!object) return {};
+	const top = await object.arrayBuffer();
+	const end = /\r?\n\r?\n/.exec(new TextDecoder("latin1").decode(top))?.index; // a character for each byte
+	const names = recipientNames(await PostalMime.parse(top.slice(0, end)));
+	await env.DB.prepare("UPDATE emails SET recipient_names = ? WHERE id = ?").bind(JSON.stringify(names), id).run();
+	return names;
+}
 
 export interface NewEmail {
 	raw_key: string;

@@ -125,7 +125,7 @@ export function Thread({ id, route }: { id: number; route: Route }) {
 					<h1>{thread.emails[0]!.subject || t("Không có tiêu đề")}{thread.emails[0]!.subject && <IconButton label={t("Chép tiêu đề")} className="not-small" icon={<CopyIcon size={16} />} onClick={() => copy(thread.emails[0]!.subject!, shell)} />}</h1>
 					<IconButton label={current.starred ? t("Bỏ sao") : t("Gắn sao")} className={`star just-small ${current.starred ? "on" : ""}`} icon={<StarIcon size={18} weight={current.starred ? "fill" : "regular"} />} onClick={star} />
 					<div className="tags">
-						<button className="tag" title={t("Chỉ xem thư của domain này")} style={domainStyle(last.domain)} onClick={() => go(mailPath({ ...route, domain: last.domain }))}>{last.domain}</button>
+						<button className="tag" title={t("Chỉ xem thư của domain này")} style={domainStyle(last.domain)} onClick={() => go(mailPath({ ...route, domain: last.domain, ...(matchMedia("(max-width: 1100px)").matches && { id: null }) }))}>{last.domain}</button>
 						{thread.emails.length > 1 && <span className="not-small" title={t("{0} thư trong hội thoại", thread.emails.length)}>{t("{0} thư", thread.emails.length)}</span>}
 						{received && (
 							<Menu label={t("Đổi nhóm của thư")} className="kind" icon={<>{kind && <KindIcon of={kind.key} size={14} />}{kind?.name ?? t("Chưa phân loại")}<CaretDownIcon size={11} /></>}>
@@ -178,6 +178,9 @@ function Message({ email, open, onToggle, children }: { email: EmailItem; open: 
 	const via = email.outgoing || !full || [...to, ...listed.flat()].includes(email.to_address) ? [] : [email.to_address];
 	const addresses = ([[t("Từ"), split(email.from_address)], [t("Tới"), to], ["Cc", listed[1]], ["Bcc", listed[2]], [t("Nhận tại"), via]] as const).filter(([, list]) => list.length);
 	const line = addresses.find(([, list]) => list === to) ?? addresses[0];
+	const names: Record<string, string> = { ...full?.names, ...(email.from_name && email.from_address && { [email.from_address]: email.from_name }) };
+	// Without a name what stands before the @ will do for an address of ours: the domain is above the mail.
+	const called = (address: string) => names[address] || (address.endsWith(`@${email.domain}`) ? address.slice(0, address.lastIndexOf("@")) : address);
 	const name = email.from_name || email.from_address || t("Không rõ người gửi");
 
 	return (
@@ -187,6 +190,7 @@ function Message({ email, open, onToggle, children }: { email: EmailItem; open: 
 				<span className="who">
 					<b>{name}</b>
 					{!open && <span className="soft">{email.preview}</span>}
+					{open && email.from_name && <span className="soft not-small">{email.from_address}</span>}
 				</span>
 				{email.folder !== "inbox" && <span className="where">{placeName(email.folder, shell.labels)}</span>}
 				{!open && email.attachment_count > 0 && <PaperclipIcon size={15} />}
@@ -195,13 +199,13 @@ function Message({ email, open, onToggle, children }: { email: EmailItem; open: 
 			</button>
 			{open && (
 				<div className={`meta ${details ? "all" : ""}`}>
-					{line && <button className="brief" aria-expanded={details} onClick={() => setDetails(!details)}><span>{line[0]} {line[1][0]}{line[1].length > 1 && ` +${line[1].length - 1}`}</span>{details ? <CaretUpIcon size={12} /> : <CaretDownIcon size={12} />}</button>}
+					{line && <button className="brief" aria-expanded={details} onClick={() => setDetails(!details)}><span>{line[0]} {(full || error) && line[1].map(called).join(", ")}</span>{details ? <CaretUpIcon size={12} /> : <CaretDownIcon size={12} />}</button>}
 					<dl className="addresses">
 						{addresses.map(([label, list]) => (
 							<div key={label}>
 								<dt>{label}</dt>
 								<dd>
-									{list.map((address, i) => <button key={i} title={t("Bấm để chép")} aria-label={t("Chép {0}", address)} onClick={() => copy(address, shell)}><span>{address}</span><CopyIcon size={13} /></button>)}
+									{list.map((address, i) => <button key={i} title={t("Bấm để chép")} aria-label={t("Chép {0}", address)} onClick={() => copy(address, shell)}><span>{names[address] && <b>{names[address]} </b>}{address}</span><CopyIcon size={13} /></button>)}
 									{list.length > 1 && <button className="link" onClick={() => copy(list.join(", "), shell)}>{t("Chép cả {0}", list.length)}</button>}
 								</dd>
 							</div>

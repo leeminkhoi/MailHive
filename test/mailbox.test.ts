@@ -64,6 +64,17 @@ const write = async (user: number, draft: any, change: object = {}) =>
 	(await call(user, "PUT", `/drafts/${draft.id}`, { from_address: draft.from_address, to_list: draft.to_list, cc_list: draft.cc_list, bcc_list: draft.bcc_list, subject: draft.subject, html: "<p>Hi</p>", text: "Hi", quote: true, ...change })).status;
 const send = (user: number, draft: any) => call(user, "POST", `/drafts/${draft.id}/send`, {});
 
+it("tells what the sender calls the people it is for, also for a mail that came before that was kept", async () => {
+	const id = await receive({ To: '"SHOP A" <Sales@a.com>, bob@d.com, "x@y.com" <x@y.com>', Cc: "=?utf-8?B?xJDDoG8=?= <dao@d.com>" });
+	const names = { "sales@a.com": "SHOP A", "dao@d.com": "Đào" };
+	expect((await json(2, "GET", `/emails/${id}`)).names).toEqual(names);
+	await env.DB.prepare("UPDATE emails SET recipient_names = NULL WHERE id = ?").bind(id).run();
+	expect(await json(2, "GET", `/emails/${id}`)).toMatchObject({ names, to_list: "sales@a.com, bob@d.com, x@y.com" });
+	expect(await env.DB.prepare("SELECT recipient_names FROM emails WHERE id = ?").bind(id).first("recipient_names")).toBe(JSON.stringify(names));
+	await env.DB.prepare("UPDATE emails SET recipient_names = NULL, raw_key = 'raw/gone.eml' WHERE id = ?").bind(id).run();
+	expect((await json(2, "GET", `/emails/${id}`)).names).toEqual({});
+});
+
 it("translates what a mail says, for who may read it", async () => {
 	const id = await receive({}, { body: "<style>p{}</style><p>Hello</p><p>Bye</p>", type: "text/html" });
 	expect(await json(2, "POST", `/emails/${id}/translate`, { to: "vi" })).toEqual({ html: "<style>p{}</style><p>HELLO</p><p>BYE</p>\n", cut: false });

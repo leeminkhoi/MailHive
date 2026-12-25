@@ -68,6 +68,8 @@ export interface Email extends Omit<EmailItem, "preview" | "attachment_count"> {
 	to_list: string | null;
 	cc_list: string | null;
 	bcc_list: string | null;
+	/** What the sender calls the people in To and Cc, by address. */
+	names: Record<string, string>;
 	text_body: string | null;
 	html_body: string | null;
 	attachments: { name: string; type: string; size: number; contentId: string | null }[];

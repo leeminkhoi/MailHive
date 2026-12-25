@@ -288,6 +288,8 @@ button.tag { min-height: 26px; border: 0; }
 .head .who { flex: 1; min-width: 0; display: grid; }
 .head .who > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: calc(13px * var(--text)); }
 .head .who > b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.open .head .who { display: flex; align-items: baseline; gap: 8px; }
+.open .head .who > span { flex-shrink: 1000; }
 .open .head { align-items: flex-start; padding-bottom: 0; }
 .open .head > svg { margin-top: 5px; }
 .addresses { display: grid; gap: 1px; max-height: 180px; overflow: auto; order: 1; width: 100%; margin: 0; padding: 0 0 6px; font-size: calc(13px * var(--text)); }
@@ -303,6 +305,7 @@ button.tag { min-height: 26px; border: 0; }
 .addresses button { max-width: 100%; min-height: 26px; gap: 5px; padding: 0 6px; border: 0; border-radius: 6px; background: none; font-weight: 400; text-align: left; }
 @media (hover: hover) { .addresses button:hover { background: var(--fill); } }
 .addresses button.link { color: var(--blue); font-weight: 500; }
+.addresses b { font-weight: 600; }
 .addresses button span { min-width: 0; overflow-wrap: anywhere; }
 .addresses svg { color: var(--soft); }
 .head time { color: var(--soft); font-size: calc(13px * var(--text)); white-space: nowrap; }
