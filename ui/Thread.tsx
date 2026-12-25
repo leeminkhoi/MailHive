@@ -25,6 +25,7 @@ export function Thread({ id, route }: { id: number; route: Route }) {
 	const marked = useRef(false);
 
 	useEffect(() => {
+		api.email(id).catch(() => {}); // at the same time as the list of the conversation, not after it
 		api.thread(id).then((fresh) => {
 			setError(null);
 			setThread(fresh);

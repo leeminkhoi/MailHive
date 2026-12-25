@@ -27,8 +27,12 @@ const subscribe = (changed: () => void) => {
 };
 
 export function useRoute(): Route {
-	const url = useSyncExternalStore(subscribe, () => location.pathname + location.search);
-	const { pathname, searchParams } = new URL(url, location.origin);
+	useSyncExternalStore(subscribe, () => location.pathname + location.search);
+	return readRoute();
+}
+
+export function readRoute(): Route {
+	const { pathname, searchParams } = new URL(location.href);
 	const [page = "", folder = "", id = ""] = pathname.split("/").filter(Boolean);
 	const mail = page === "mail" || page === "dash";
 	const known = /^(starred|sent|drafts|archive|spam|trash|label-\d+)$/.test(folder);

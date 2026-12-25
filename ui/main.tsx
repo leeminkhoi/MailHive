@@ -9,14 +9,14 @@ import "./phone";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { XIcon } from "@phosphor-icons/react";
-import { api } from "./api";
+import { api, readyStart } from "./api";
 import { Domains } from "./Domains";
 import { t } from "./i18n";
 import { ChangePassword, Login } from "./Login";
 import { Mail } from "./Mail";
 import { disablePush, keepPush, toldPage } from "./push";
 import { renewed } from "./phone";
-import { go, useRoute } from "./router";
+import { go, readRoute, useRoute } from "./router";
 import { type Question, type Shell, ShellContext, useShortcuts } from "./shell";
 import { Rules } from "./Rules";
 import { Settings, SettingsTabs } from "./Settings";
@@ -193,4 +193,5 @@ function Ask({ question, onDone }: { question: Question; onDone: (value: string 
 	);
 }
 
+readyStart(readRoute());
 createRoot(document.getElementById("root")!).render(<App />);

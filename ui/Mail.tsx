@@ -1,6 +1,6 @@
 import { type DragEvent, Fragment, type ReactNode, useEffect, useRef, useState } from "react";
 import { ArchiveIcon, ArrowsClockwiseIcon, BroomIcon, EnvelopeOpenIcon, EnvelopeSimpleIcon, KeyboardIcon, MagnifyingGlassIcon, PaperclipIcon, PlusIcon, SignInIcon, StackIcon, StarIcon, TrashIcon, TrayIcon, WarningOctagonIcon, XIcon } from "@phosphor-icons/react";
-import { api } from "./api";
+import { api, listOf, readyMail } from "./api";
 import { DomainFilter } from "./DomainFilter";
 import { t } from "./i18n";
 import { pullToReload, renewed, touch } from "./phone";
@@ -80,8 +80,9 @@ function List({ route }: { route: Route }) {
 	const request = useRef(0);
 	const anchor = useRef<number | null>(null); // the row ticked last: Shift takes all up to the next
 	const shift = useRef(false);
+	const hover = useRef(0);
 
-	const page = (from: string) => api.emails({ dash: route.dash ? "1" : "", folder: label ? "" : folder, label: label ? String(label) : "", domain, category, filter: route.filter, q, cursor: from });
+	const page = (from: string) => api.emails(listOf(route, from));
 	// Only the answer to the latest request counts.
 	async function load(from: string) {
 		const mine = ++request.current;
@@ -293,7 +294,13 @@ function List({ route }: { route: Route }) {
 									<input type="checkbox" aria-label={t("Chọn thư {0}", email.subject ?? "")} checked={picked.has(email.id)} onClick={(e) => (shift.current = e.shiftKey)} onChange={(e) => pick(email, e.target.checked)} />
 								</label>
 								<button className={`icon star ${email.starred ? "on" : ""}`} aria-pressed={!!email.starred} aria-label={t("Gắn sao")} onClick={() => star(email)}><StarIcon size={17} weight={email.starred ? "fill" : "regular"} /></button>
-								<button className="open" onClick={() => go(mailPath({ ...route, id: email.id }))}>
+								<button
+									className="open"
+									onPointerEnter={(e) => { clearTimeout(hover.current); if (e.pointerType === "mouse" && route.id !== email.id) hover.current = window.setTimeout(() => readyMail(email.id), 80); }} // not each row passed on the way
+									onPointerLeave={() => clearTimeout(hover.current)}
+									onPointerDown={() => route.id !== email.id && readyMail(email.id)}
+									onClick={() => go(mailPath({ ...route, id: email.id }))}
+								>
 									<span className="line">
 										<span className="who">
 											{unread && <i className="new" title={t("Chưa đọc")} />}

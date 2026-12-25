@@ -1,18 +1,67 @@
-import { inDash } from "./router";
-import { type Api, ApiError } from "./types";
+import { inDash, type Route } from "./router";
+import { type Api, ApiError, type Email } from "./types";
 
 async function call<T>(path: string, method = "GET", body?: unknown): Promise<T> {
+	if (method !== "GET") early.clear(); // read before this change
 	const response = await fetch(`/api${path}`, {
 		method,
 		headers: { "Content-Type": body instanceof File ? body.type || "application/octet-stream" : "application/json" },
 		body: body === undefined || body instanceof File ? body : JSON.stringify(body),
 	});
 	if (!response.ok) {
+		if (response.status === 401) mails.clear();
 		if (response.status === 401 && path !== "/login") dispatchEvent(new Event("session-ended"));
 		const answer = await response.json().catch(() => null);
 		throw new ApiError(response.status, answer?.error ?? `HTTP ${response.status}`, answer?.detail);
 	}
 	return response.status === 204 ? (undefined as T) : response.json();
+}
+
+/** Answers asked for before they are needed, by path. Each is used once, and only for a few seconds. */
+const early = new Map<string, Promise<unknown>>();
+const EARLY_MS = 10_000;
+function ahead(path: string): void {
+	if (early.has(path)) return;
+	const answer = call(path);
+	const drop = () => void (early.get(path) === answer && early.delete(path));
+	early.set(path, answer);
+	answer.then(() => setTimeout(drop, EARLY_MS), drop);
+}
+function get<T>(path: string): Promise<T> {
+	const answer = early.get(path) as Promise<T> | undefined;
+	early.delete(path);
+	return answer ?? call<T>(path);
+}
+
+/** The mails read last, whole: what is in a mail never changes. Its folder and marks do, those come with the conversation. */
+const mails = new Map<number, Promise<Email>>();
+const MAILS = 30;
+function mail(id: number): Promise<Email> {
+	const answer = mails.get(id) ?? call<Email>(`/emails/${id}`);
+	const drop = () => void (mails.get(id) === answer && mails.delete(id));
+	mails.delete(id);
+	mails.set(id, answer); // now the newest
+	if (mails.size > MAILS) mails.delete(mails.keys().next().value!);
+	answer.then((email) => email.failed && drop(), drop);
+	return answer;
+}
+
+const emailsPath = (filter: Record<string, string>) => `/emails?${new URLSearchParams(filter)}`;
+const foldersPath = (dash: boolean, domain: string) => `/folders?${new URLSearchParams({ dash: dash ? "1" : "", domain })}`;
+export const listOf = ({ dash, folder, label, domain, category, filter, q }: Route, cursor = "") => ({ dash: dash ? "1" : "", folder: label ? "" : folder, label: label ? String(label) : "", domain, category, filter, q, cursor });
+
+/** Asks for a mail that is about to be opened. */
+export function readyMail(id: number): void {
+	ahead(`/emails/${id}/thread`);
+	mail(id).catch(() => {});
+}
+/** Asks for what the first screen shows, without waiting to hear who is logged in. */
+export function readyStart(route: Route): void {
+	ahead("/domains");
+	ahead(foldersPath(route.dash, route.domain));
+	if (route.page !== "mail") return;
+	if (route.folder !== "drafts" || route.q) ahead(emailsPath(listOf(route)));
+	if (route.id) readyMail(route.id);
 }
 
 /** Labels, categories and rules are made and listed in the section shown. */
@@ -21,21 +70,21 @@ const section = () => (inDash() ? "?dash=1" : "");
 export const api: Api = {
 	me: () => call("/me"),
 	login: (email, password) => call("/login", "POST", { email, password }),
-	logout: () => call("/logout", "POST", {}),
+	logout: () => { mails.clear(); return call("/logout", "POST", {}); },
 	saveMe: (me) => call("/me", "PUT", me),
 	pushKey: () => call("/push/key"),
 	subscribe: (browser) => call("/push", "POST", browser),
 	unsubscribe: () => call("/push", "DELETE"),
 	testPush: (notice) => call("/push/test", "POST", notice),
 	changePassword: (current, password) => call("/password", "POST", { current, password }),
-	domains: () => call("/domains"),
-	emails: (filter) => call(`/emails?${new URLSearchParams(filter)}`),
-	email: (id) => call(`/emails/${id}`),
-	thread: (id) => call(`/emails/${id}/thread`),
+	domains: () => get("/domains"),
+	emails: (filter) => get(emailsPath(filter)),
+	email: mail,
+	thread: (id) => get(`/emails/${id}/thread`),
 	translate: (id, to) => call(`/emails/${id}/translate`, "POST", { to }),
 	update: (change) => call("/emails/update", "POST", change),
 	deleteForever: (what) => call("/emails/delete", "POST", what),
-	folders: (dash, domain) => call(`/folders?${new URLSearchParams({ dash: dash ? "1" : "", domain })}`),
+	folders: (dash, domain) => get(foldersPath(dash, domain)),
 	importDash: (cursor) => call("/dash/import", "POST", { cursor }),
 	addLabel: (name, color) => call(`/labels${section()}`, "POST", { name, color }),
 	saveLabel: ({ id, name, color }) => call(`/labels/${id}`, "PUT", { name, color }),
