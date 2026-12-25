@@ -4,7 +4,8 @@
 
 # MailHive
 
-**One mailbox for all your domains, for your whole team, in your own Cloudflare account.**
+**One mailbox for all your domains, for your whole team, in your own Cloudflare account.**<br>
+Works on every device, with notifications and no app to install.
 
 [![Version](https://img.shields.io/github/v/tag/leeminkhoi/MailHive?label=version)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -35,6 +36,13 @@ A handful of shops, projects or clients soon means a handful of domains, each wi
 | **Forwarding it all to one personal mailbox** | One place, free | Answers come from the wrong address, and a team would have to share a login |
 | **A mail server of your own** | Full control | You keep it running, patched and off the blocklists |
 | **MailHive** | One inbox, the right sender for each domain, a login for each person | See [what it is not](#what-it-is-not) |
+
+### What makes it different
+
+- **Every device.** Windows, Mac, Linux, iPhone, iPad and Android: anything with an up-to-date browser. One address, one login, a layout for each screen size
+- **Notifications without an app.** The browser tells you about new mail, even when the page is closed (on a computer, as long as the browser is running). Nothing to download and no app store; an iPhone or iPad only needs the page [on its home screen](#problems)
+- **Light.** The inbox is about 250 KB on the first visit and is served from the Cloudflare location near you. The editor loads when you start to write
+- **Yours.** The code, the database and the mail are all in your own Cloudflare account
 
 ### Who it is for
 
@@ -68,7 +76,8 @@ A handful of shops, projects or clients soon means a handful of domains, each wi
 
 **Everywhere**
 - Light and dark, English and Vietnamese, keyboard shortcuts
-- Install it on the home screen of a phone and get notifications of new mail
+- Notifications of new mail on computers, phones and tablets, turned on per device
+- Opens from the home screen of a phone like any other app
 
 <table>
 	<tr>
@@ -278,7 +287,7 @@ The API token is wrong or lacks a permission of step 1. Store a new one with `np
 </details>
 
 <details>
-<summary><b>No notifications on an iPhone</b></summary>
+<summary><b>No notifications on an iPhone or iPad</b></summary>
 
 Open the app in Safari, tap Share, then Add to Home Screen. Open it from there and turn notifications on in **Settings → General**.
 </details>

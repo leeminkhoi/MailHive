@@ -3,15 +3,19 @@ const MIN_ZOOM = 0.5; // smaller cannot be read: the rest is scrolled sideways
 const PHONE = 480;
 
 // break-word, not anywhere: "anywhere" lets the columns of a table shrink to one letter.
-const STYLE = `html{color-scheme:light only!important}body{margin:0;display:flow-root;font:14px/1.6 system-ui,sans-serif;color:#17191c;overflow-wrap:break-word}
-img{max-width:100vw}img:not([width]):not([style*=width]){max-width:100%;height:auto}blockquote{color:#5c636b}pre{white-space:pre-wrap}
+// The grey of img is for the text in place of a blocked picture: it can be read on white and on the dark background some mails have.
+// Always light: "light" for browsers that do not know "only". The :not() makes it stronger than what a mail says about itself.
+const STYLE = `*:not(#_#_){color-scheme:light!important;color-scheme:light only!important}body{margin:0;display:flow-root;font:14px/1.6 system-ui,sans-serif;color:#17191c;overflow-wrap:break-word}
+img{max-width:100vw;color:#737b86}img:not([width]):not([style*=width]){max-width:100%;height:auto}blockquote{color:#5c636b}pre{white-space:pre-wrap}
 .fluid :is(table,div,img){max-width:100%!important;min-width:0!important}.fluid :is(td,th){min-width:0!important}.fluid table[width]:not([width*="%"]){width:100%!important}.fluid img{height:auto!important}`;
 
 /** The document of the frame a mail is shown in. */
 export function page(html: string, images: boolean): string {
 	const csp = `default-src 'none'; style-src 'unsafe-inline'; img-src data:${images ? " https:" : ""}`;
 	// Our page is always light: the dark style of a mail would put white text on it when the computer is in dark mode.
-	const light = html.replace(/\(\s*prefers-color-scheme\s*:\s*dark\s*\)/gi, "(max-width:0px)");
+	const light = html
+		.replace(/<meta\b[^>]*color-scheme[^>]*>/gi, "")
+		.replace(/\(\s*prefers-color-scheme\s*:\s*(dark|light)\s*\)/gi, (_, scheme: string) => (scheme.toLowerCase() === "dark" ? "(max-width:0px)" : "(min-width:0px)"));
 	return `<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${csp}"><meta name="referrer" content="no-referrer"><base target="_blank"><style>${STYLE}</style>${light}`;
 }
 

@@ -184,6 +184,8 @@ em.green { background: var(--green-soft); color: var(--green); box-shadow: none;
 .path li:not(:last-child)::before { content: ""; position: absolute; left: 56px; right: 0; top: 27px; border-top: 2px dashed light-dark(#b9cbef, #35486f); }
 .path svg { position: relative; display: block; width: 56px; height: 56px; margin-bottom: 20px; padding: 14px; border-radius: 16px; background: var(--press); color: var(--blue); }
 .path p { margin-top: 6px; color: var(--soft); }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.three li::before { display: none; }
 
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 80px); align-items: center; }
 .steps { margin: 36px 0; counter-reset: step; }
@@ -239,7 +241,7 @@ footer p + p { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 	.list { border: 0; }
 	.reader { display: none; padding: 22px 20px; }
 	.reading .list { display: none; } .reading .reader { display: flex; } .back { display: flex; }
-	.path { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+	.path, .three { grid-template-columns: minmax(0, 1fr); gap: 32px; }
 	.path li { padding: 0 0 0 76px; min-height: 56px; }
 	.path svg { position: absolute; left: 0; top: 0; }
 	.path li:not(:last-child)::before { left: 27px; right: auto; top: 56px; bottom: -32px; border: 0; border-left: 2px dashed light-dark(#b9cbef, #35486f); }
