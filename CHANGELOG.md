@@ -4,6 +4,8 @@ What changed in each version of MailHive, newest first. What the numbers mean is
 
 ## Unreleased
 
+## 0.1.2 (2026-12-25)
+
 - Mails open faster: a mail is asked for when the pointer rests on it or a finger touches it, its text no longer waits for the conversation, and the last 30 stay at hand
 - The app starts faster: the first list no longer waits for the login check
 - A new logo
