@@ -4,6 +4,8 @@ What changed in each version of MailHive, newest first. What the numbers mean is
 
 ## Unreleased
 
+## 0.1.3 (2026-12-25)
+
 - On a phone a mail starts higher on the screen: smaller title, labels on one line, addresses folded into one line, a short translate button
 
 ## 0.1.2 (2026-12-25)
