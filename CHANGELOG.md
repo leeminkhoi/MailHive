@@ -4,6 +4,8 @@ What changed in each version of MailHive, newest first. What the numbers mean is
 
 ## Unreleased
 
+## 0.1.6 (2026-12-25)
+
 - Above a mail stands the name of who it is for, not the address; a click shows both. On a computer the address of the sender is beside the name
 - On a phone or tablet the domain above a mail opens the list with the mail of that domain; before, nothing seemed to happen
 
