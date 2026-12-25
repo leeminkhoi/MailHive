@@ -4,6 +4,8 @@ What changed in each version of MailHive, newest first. What the numbers mean is
 
 ## Unreleased
 
+## 0.1.4 (2026-12-25)
+
 - Reading a mail on a phone: reply, reply to all and forward stay at the bottom of the screen, the star is beside the title, and the rest is in one menu
 - On a computer too a mail starts higher: the addresses are one line that opens on a click, with the translate button beside it
 
