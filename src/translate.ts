@@ -131,7 +131,8 @@ async function rewrite(html: string, text: (raw: string, node: number, pre: bool
 				raw = "";
 			},
 		})
-		.transform(new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8" } }))
+		// The parser hands over every stray "<" by itself, which takes seconds for a long row of them.
+		.transform(new Response(html.replace(/<(?=<)/g, "&lt;"), { headers: { "Content-Type": "text/html; charset=utf-8" } }))
 		.text();
 }
 

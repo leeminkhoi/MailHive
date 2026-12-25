@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { unstable_readConfig } from "wrangler";
@@ -5,7 +6,7 @@ import { unstable_readConfig } from "wrangler";
 const { vars } = unstable_readConfig({ config: "wrangler.jsonc" });
 const text = (key: string) => String(vars[key] ?? "");
 const app = text("APP_NAME") || "Mail";
-const config = { app, section: text("SECTION_NAME"), language: text("LANGUAGE") === "vi" ? "vi" : "en", days: Number(vars.RETENTION_DAYS) };
+const config = { app, section: text("SECTION_NAME"), language: text("LANGUAGE") === "vi" ? "vi" : "en", days: Number(vars.RETENTION_DAYS), version: JSON.parse(readFileSync("package.json", "utf8")).version as string };
 
 /** The name of the app in the page and in the manifest a phone reads. */
 const names: Plugin = {

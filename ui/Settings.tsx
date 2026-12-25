@@ -128,6 +128,7 @@ export function Settings({ onMe }: { onMe: (me: Me) => void }) {
 				{looks("size", t("Cỡ chữ"), [["small", t("Nhỏ")], ["normal", t("Vừa")], ["large", t("Lớn")]])}
 				{looks("density", t("Khoảng cách danh sách"), [["roomy", t("Thoáng")], ["compact", t("Gọn, thấy nhiều thư hơn")]])}
 			</section>
+			<p className="soft version"><a href={`https://github.com/leeminkhoi/MailHive/releases/tag/v${CONFIG.version}`} target="_blank" rel="noreferrer">MailHive {CONFIG.version}</a></p>
 		</main>
 	);
 }

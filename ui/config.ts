@@ -7,6 +7,8 @@ export const CONFIG = {
 	language: "en" as "vi" | "en",
 	/** Days a mail is kept. */
 	days: 30,
+	/** Of MailHive, from package.json. */
+	version: "0.0.0",
 	...(typeof __CONFIG__ === "undefined" ? {} : __CONFIG__),
 };
-declare const __CONFIG__: { app: string; section: string; language: "vi" | "en"; days: number };
+declare const __CONFIG__: { app: string; section: string; language: "vi" | "en"; days: number; version: string };

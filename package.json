@@ -10,13 +10,21 @@
     "deploy": "node scripts/deploy.mjs",
     "types": "wrangler types --strict-vars=false",
     "typecheck": "npm run types && tsc --noEmit && tsc -p ui",
-    "test": "node test/run.mjs"
+    "test": "node test/run.mjs",
+    "preversion": "npm run typecheck && npm test",
+    "version": "node scripts/changelog.mjs release && git add CHANGELOG.md"
   },
   "cloudflare": {
     "bindings": {
-      "CLOUDFLARE_API_TOKEN": { "description": "Lets the app list your domains and set up their mail. [Create a token](https://dash.cloudflare.com/profile/api-tokens) with: Zone Read, Zone Settings Read, Email Routing Rules Edit, Email Sending Edit, DNS Edit." },
-      "ADMIN_EMAIL": { "description": "Your email address, to log in to the app the first time." },
-      "ADMIN_PASSWORD": { "description": "Your password for the first login, at least 10 characters. You can change it in the app." }
+      "CLOUDFLARE_API_TOKEN": {
+        "description": "Lets the app list your domains and set up their mail. [Create a token](https://dash.cloudflare.com/profile/api-tokens) with: Zone Read, Zone Settings Read, Email Routing Rules Edit, Email Sending Edit, DNS Edit."
+      },
+      "ADMIN_EMAIL": {
+        "description": "Your email address, to log in to the app the first time."
+      },
+      "ADMIN_PASSWORD": {
+        "description": "Your password for the first login, at least 10 characters. You can change it in the app."
+      }
     }
   },
   "dependencies": {
@@ -41,5 +49,6 @@
     "vite": "^8.4.5",
     "vitest": "^4.1.12",
     "wrangler": "^4.177.0"
-  }
+  },
+  "version": "0.1.0"
 }

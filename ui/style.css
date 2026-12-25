@@ -485,6 +485,8 @@ ul.people { overflow: visible; white-space: normal; }
 .switch-line { gap: 14px; max-width: 70ch; }
 .switch-line .switch { flex: none; }
 .settings .switch-line input { margin: 0; }
+.version { margin-top: 28px; }
+.version a { color: inherit; }
 .setting { min-width: 0; }
 .setting legend { padding: 0; margin-bottom: 8px; font-weight: 500; }
 .setting p { margin-top: 8px; font-size: calc(13px * var(--text)); }

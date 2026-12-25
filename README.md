@@ -6,6 +6,7 @@
 
 **One mailbox for all your domains, for your whole team, in your own Cloudflare account.**
 
+[![Version](https://img.shields.io/github/v/tag/leeminkhoi/MailHive?label=version)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Runs on Cloudflare Workers](https://img.shields.io/badge/runs%20on-Cloudflare%20Workers-f38020.svg)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178c6.svg)
@@ -242,6 +243,20 @@ git push
 
 Compare your `wrangler.jsonc` with the new one now and then, for settings that were added.
 
+### Versions
+
+The version you run is at the bottom of **Settings → General**; what each one brought is in [CHANGELOG.md](CHANGELOG.md). In `1.2.3`:
+
+| Number | Goes up when |
+| --- | --- |
+| `1` | You have to do something by hand to update; the changelog says what |
+| `2` | There is something new. Changes to the database are made by `npm run deploy` |
+| `3` | Something was repaired |
+
+While the first number is `0`, any version may ask for work by hand.
+
+To stay on one version instead of the newest, use its tag, such as `v0.1.0`, in place of `upstream/main` above, or `git checkout v0.1.0` in a clone.
+
 ## Problems
 
 <details>
@@ -329,6 +344,15 @@ curl -X POST "http://localhost:8787/cdn-cgi/handler/email?from=ann@example.com&t
 | `ui/` | The web app ([React](https://react.dev), [Vite](https://vite.dev)) |
 | `migrations/` | The database. Add a new file; never change one that has been applied |
 | `test/` | Tests, run inside the Workers runtime |
+
+To release a version, write what changed under "Unreleased" in `CHANGELOG.md`, commit, then:
+
+```sh
+npm version minor     # or patch, or major: runs the checks, dates the changelog, commits and tags
+git push --follow-tags
+```
+
+GitHub runs the checks again and publishes the release with the text of the changelog.
 
 Texts are written in Vietnamese in the code and have their English in `ui/en.ts`; the type check fails if one is missing.
 
